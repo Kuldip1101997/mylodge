@@ -1,0 +1,166 @@
+<div class="card" [ngStyle]="{'width': width+'px'}" *ngIf="userDetail?.type==='TANANT'">
+
+  <img class="backgroundColor_image" src="../../../assets/images/image-8.png" />
+
+  <ion-grid class="pad_0 w_100">
+    <ion-row>
+      <ion-col size="5" class="pad_0" (click)="ordersDetailsTenant(item?._id, item?.productDetail?._id)">
+        <div class="w_100" *ngIf="userDetail?.type==='TANANT'">
+          <img class="background_img" [src]="item?.property?.image[0]"
+            onerror="this.src='../../../../assets/images/backgroundImg-1.png'" />
+        </div>
+      </ion-col>
+      <ion-col size="7" class="pad_0">
+        <div style="padding:10px 10px;">
+          <div class="mainChatbox_div">
+            <p class="name_text" (click)="ordersDetailsTenant(item?._id, item?.productDetail?._id)">
+              {{item?.property?.ownername}}</p>
+
+            <div class="ellipsisVertical_div" (click)="presentPopover($event)">
+              <ion-icon class="ellipsisVertical_icon" name="ellipsis-vertical"></ion-icon>
+            </div>
+            <ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false" mode="ios">
+              <ng-template>
+                <ion-content class="ioncontent">
+                  <div class="amenities_div1">
+                    <p class="pdfView_text" (click)="getDocument()">{{'PDF View' | translate}}</p>
+                    <p class="pdfView_text1" (click)="chatPage()">Chat</p>
+                    <p class="pdfView_text1" (click)="ReportIssues(item)">
+                      {{'Report' | translate}}</p>
+                  </div>
+                </ion-content>
+              </ng-template>
+            </ion-popover>
+          </div>
+
+          <!-- <div class="end flex_col" (click)="ordersDetailsTenant(item?._id, item?.productDetail?._id)">
+            <p class="villa_text">{{moment(item?.checkindate).format("DD MMM YYYY")}}</p>
+          </div> -->
+
+          <div class="w-full" (click)="ordersDetailsTenant(item?._id, item?.productDetail?._id)">
+            <div class="moveIn_div">
+              <p class="moveIn_text">Move in</p>
+              <p class="moveIn_text">{{moment(item?.checkindate).format("DD MMM YYYY")}}</p>
+            </div>
+
+            <div class="moveIn_div">
+              <p class="moveIn_text">Move out</p>
+              <p class="moveIn_text">{{moment(item?.checkoutdate).format("DD MMM YYYY")}}</p>
+            </div>
+
+            <div class="moveIn_div">
+              <p class="moveIn_text">Guest</p>
+              <p class="moveIn_text">{{item?.guest}}</p>
+            </div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- <div class="border_div">
+    <ion-accordion-group class="w_100">
+      <ion-accordion value="first" style="background: white !important;">
+        <ion-item slot="header" color="light">
+          <ion-label>{{'Amenities' | translate}}</ion-label>
+        </ion-item>
+        <div style="padding:5px 10px 10px 10px;" slot="content">
+          <ion-grid class="pad_0">
+            <ion-row>
+              <ion-col size="6" class="pad_0" *ngFor="let items of item?.property?.amenities">
+                <div class="amenities_div">
+                  <img style="width: 20px; height: 20px;" [src]="'../../../assets/icons'+items.icon" />
+                  <p class="villa_text1">{{items?.name | translate}}</p>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </div> -->
+</div>
+
+<div class="card1" [ngStyle]="{'width': width+'px'}" *ngIf="userDetail?.type==='OWNER'"
+  [ngClass]="reportId?'activeCard':'activeCard1'">
+
+  <img class="backgroundColor_image" src="../../../assets/images/image-8.png" />
+
+  <ion-grid class="pad_0 w_100">
+    <ion-row>
+      <ion-col size="5" class="pad_0" (click)="ordersDetailsTenant(item?._id, item?.productDetail?._id)">
+        <div class="w_100" *ngIf="userDetail?.type==='OWNER'">
+          <img class="background_img1" [src]="item?.property?.image[0]"
+            onerror="this.src='../../../../assets/images/backgroundImg-1.png'" />
+        </div>
+      </ion-col>
+      <ion-col size="7" class="pad_0">
+        <div style="padding:10px 10px;">
+          <div class="mainChatbox_div">
+            <p class="name_text" (click)="ordersDetailsTenant(item?._id, item?.productDetail?._id)">
+              {{item?.property?.ownername}}</p>
+            <div class="ellipsisVertical_div" (click)="presentPopover($event)">
+              <ion-icon class="ellipsisVertical_icon" name="ellipsis-vertical"></ion-icon>
+            </div>
+            <ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false" mode="ios">
+              <ng-template>
+                <ion-content>
+                  <div class="amenities_div1">
+                    <p class="pdfView_text" (click)="getDocument()">{{'PDF View' | translate}}</p>
+                    <p class="pdfView_text1" (click)="chatPage()">Chat</p>
+                    <p class="pdfView_text1" (click)="Reschedule()">{{'Reschedule' | translate}}</p>
+                    <p class="pdfView_text1" *ngIf="userDetail?.type==='OWNER' && reportId" (click)="issue(item?._id)">
+                      {{'Issue' | translate}}</p>
+                  </div>
+                </ion-content>
+              </ng-template>
+            </ion-popover>
+          </div>
+
+          <!-- <div class="end flex_col" (click)="ordersDetailsTenant(item?._id, item?.productDetail?._id)">
+            <p class="villa_text">{{moment(item?.checkindate).format("DD MMM YYYY")}}</p>
+          </div> -->
+
+          <div class="w-full" (click)="ordersDetailsTenant(item?._id, item?.productDetail?._id)">
+            <div class="moveIn_div">
+              <p class="moveIn_text">Move in</p>
+              <p class="moveIn_text">{{moment(item?.checkindate).format("DD MMM YYYY")}}</p>
+            </div>
+
+            <div class="moveIn_div">
+              <p class="moveIn_text">Move out</p>
+              <p class="moveIn_text">{{moment(item?.checkoutdate).format("DD MMM YYYY")}}</p>
+            </div>
+
+            <div class="moveIn_div">
+              <p class="moveIn_text">Guest</p>
+              <p class="moveIn_text">{{item?.guest}}</p>
+            </div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- <div class="border_div">
+    <ion-accordion-group class="w_100">
+      <ion-accordion value="first" style="background: white !important;">
+        <ion-item slot="header" color="light">
+          <ion-label>{{'Amenities' | translate}}</ion-label>
+        </ion-item>
+        <div style="padding:5px 10px 10px 10px;" slot="content">
+          <ion-grid class="pad_0">
+            <ion-row>
+              <ion-col size="6" class="pad_0" *ngFor="let items of item?.property?.amenities">
+                <div class="amenities_div">
+                  <img style="width: 20px; height: 20px;" [src]="'../../../assets/icons'+items.icon" />
+                  <p class="villa_text1">{{items?.name}}</p>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </div> -->
+</div>

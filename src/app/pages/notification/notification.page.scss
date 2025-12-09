@@ -1,0 +1,254 @@
+.ioncontent1 {
+    &::part(scroll) {
+        overflow: hidden;
+    }
+}
+
+ion-header {
+    background: #4F58DC !important;
+}
+
+.headerBackground_div {
+    background: url('../../../assets/images/headerBackgroundImg.png') no-repeat;
+    width: 100%;
+    height: 135px;
+    background-size: 100% 100%;
+    padding: 20px 20px 20px 20px;
+}
+
+.userName_div {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.welcome_text {
+    font-weight: 600;
+    font-size: 22px;
+    color: white;
+    margin: 0px;
+}
+
+.place_text {
+    font-weight: 400;
+    font-size: 11px;
+    color: white;
+    margin: 10px 0px 0px 0px;
+}
+
+.ioncontent {
+    --padding-top: 0px !important;
+
+    &::part(background) {
+        background: transparent !important;
+    }
+}
+
+.mainBackground {
+    background: white;
+    // height: 100%;
+    width: 100%;
+    padding: 20px 20px 155px 20px;
+    overflow: auto;
+}
+
+.mainCard {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}
+
+.card {
+    width: 100%;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid #00000061;
+    // padding: 20px;
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.user_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkBox {
+    height: 19px;
+    width: 19px;
+}
+
+.bookingConfirmed_text {
+    font-size: 15px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+}
+
+.message_text {
+    font-size: 11px;
+    font-weight: 400;
+    color: #000000B2;
+    margin: 10px 0px 0px 0px;
+}
+
+.createdAt_text {
+    font-size: 11px;
+    font-weight: 400;
+    color: #000000B2;
+    margin: 10px 0px 0px 0px;
+}
+
+.mainSelectAll_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.selectAll_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.selectAll_checkBox {
+    height: 19px;
+    width: 19px;
+}
+
+.selectAll_text {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+}
+
+.clearAll_btn {
+    --background: #FE0003;
+    height: 30px;
+    --border-radius: 20px;
+    color: white;
+    font-weight: 400;
+    font-size: 12px;
+    text-align: center;
+    margin: 0px 0px 0px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.deleteSelected_btn {
+    --background: #FE0000;
+    width: 100%;
+    height: 30px;
+    --border-radius: 10px;
+    color: white;
+    font-weight: 400;
+    font-size: 15px;
+    text-align: center;
+    margin: 0px 0px 20px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.noProducts_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 492px;
+}
+
+.noProducts_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    margin: 0px;
+}
+
+.bookingConfirmed_text1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: black;
+    margin: 0px;
+    text-align: center;
+}
+
+.successfully_text {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 10px 0px 0px 0px;
+    text-align: center;
+}
+
+.login_btn {
+    --background: #5A63EE !important;
+    --border-radius: 20px;
+    color: white;
+    font-size: 15px;
+    font-weight: 400;
+    --box-shadow: none;
+    text-transform: none;
+    height: 40px;
+    width: 100px;
+    margin: 0px 0px 0px 0px;
+    // --padding-bottom: 10px;
+}
+
+.yes_btn {
+    --background: #FE0000;
+    --border-radius: 20px;
+    color: white;
+    font-size: 15px;
+    font-weight: 400;
+    --box-shadow: none;
+    text-transform: none;
+    height: 40px;
+    width: 160px;
+    margin: 0px 0px 0px 0px;
+    // --padding-bottom: 10px;
+}
+
+.yes_btn1 {
+    --background: #FE0000;
+    --border-radius: 20px;
+    color: white;
+    font-size: 15px;
+    font-weight: 400;
+    --box-shadow: none;
+    text-transform: none;
+    height: 40px;
+    width: 185px;
+    margin: 0px 0px 0px 0px;
+    // --padding-bottom: 10px;
+}
+
+// ---------------------//
+
+.backgroundColor_image {
+    width: 84px;
+    height: 86px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    opacity: 1;
+}
+
+.backgroundColor_image1 {
+    width: 84px;
+    height: 86px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    opacity: 1;
+}

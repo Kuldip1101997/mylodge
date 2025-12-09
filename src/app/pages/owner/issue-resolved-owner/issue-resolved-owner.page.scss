@@ -1,0 +1,335 @@
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+ion-toolbar {
+    --background: #5962ED;
+    height: 65px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+    color: white;
+    padding-top: 0px !important;
+}
+
+.mainHeader {
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.welcome_text {
+    font-weight: 600;
+    font-size: 20px;
+    color: white;
+    margin: 0px;
+}
+
+.mainBackground {
+    --background: white;
+    --padding-top: 0px !important;
+    height: 100%;
+    width: 100%;
+}
+
+.maintenance_text {
+    font-size: 16px;
+    color: black;
+    font-weight: 400;
+    text-align: center;
+    margin: 0px 0px 10px 0px;
+}
+
+.repairItem_text {
+    font-size: 16px;
+    color: black;
+    font-weight: 600;
+    margin: 0px;
+}
+
+.ionSelectOption {
+    width: 100%;
+    font-size: 16px;
+    color: black;
+    font-weight: 400;
+    border: 1px solid black;
+    border-radius: 4px;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0px 0px 0px;
+    padding: 0px 10px;
+}
+
+.describeIssue_text {
+    font-size: 16px;
+    color: black;
+    font-weight: 600;
+    margin: 10px 0px 0px 0px;
+}
+
+.message_text {
+    width: 100%;
+    outline: none;
+    font-size: 16px;
+    color: black;
+    font-weight: 400;
+    border: 1px solid black;
+    border-radius: 4px;
+    padding: 10px 10px 10px 10px !important;
+    margin: 10px 0px 0px 0px;
+    background: none;
+}
+
+.uploadImage_text1 {
+    font-size: 16px;
+    color: black;
+    font-weight: 600;
+    margin: 10px 0px 10px 0px;
+}
+
+.openImg_div {
+    border: 2px dashed black;
+    border-radius: 10px;
+    height: 120px;
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.closeCircle_icon {
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    color: black;
+    font-size: 30px;
+    z-index: 9999;
+}
+
+.profile_img1 {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    border-radius: 100%;
+}
+
+.editIcon_div1 {
+    height: 25px;
+    width: 25px;
+    border-radius: 5px;
+    background: #5962ED;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+}
+
+.editIcon {
+    height: 15px;
+    width: 15px;
+    color: white;
+}
+
+.uploadImage_text {
+    font-size: 13px;
+    font-weight: 400;
+    color: #555555;
+    text-align: center;
+    margin: 5px 0px 0px 0px;
+}
+
+.button_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 20px;
+}
+
+.cancel_btn {
+    --background: none;
+    width: 100px;
+    height: 40px;
+    border: 1px solid #5962ED;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 400;
+    color: #5962ED;
+    margin: 0px;
+    --box-shadow: none !important;
+    text-transform: capitalize;
+}
+
+.close_icon {
+    position: absolute;
+    top: -26px;
+    right: -5px;
+    font-size: 25px;
+    color: black;
+    z-index: 9999 !important;
+}
+
+.propertyType_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.propertyType_text {
+    font-weight: 600;
+    font-size: 18px;
+    color: black;
+    margin: 0px;
+}
+
+.clearAll_btn {
+    --background: #5962ED;
+    height: 40px;
+    --border-radius: 5px;
+    color: #F4F5F7;
+    font-weight: 400;
+    font-size: 16px;
+    text-align: center;
+    margin: 0px 0px 0px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.mainCard_div {
+    display: flex !important;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px 0px 0px 0px;
+    flex-direction: column;
+}
+
+.card1 {
+    background: white;
+    // --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    // --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+    // box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+    border-radius: 20px;
+    border: 1px solid #00000061;
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.tanantAmount_div {
+    width: 100%;
+    padding: 10px;
+}
+
+.tanantAmount_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px 0px 5px 0px;
+}
+
+.tanantAmount_text1 {
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.name_text {
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.image_div {
+    width: 100%;
+    margin: 10px 0px 0px 0px;
+}
+
+.image_text {
+    font-size: 18px;
+    font-weight: 700;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.noProducts_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 595px;
+    padding: 0px 20px;
+}
+
+.noProducts_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    margin: 0px;
+}
+
+.status_pending {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f5bb0f;
+    margin: 0px 0px 0px 0px;
+}
+
+.status_completed {
+    font-size: 16px;
+    font-weight: 700;
+    color: green;
+    margin: 0px 0px 0px 0px;
+}
+
+.border_div {
+    border-top: 2px solid black;
+}
+
+.submitIssue_btn {
+    --background: #5962ED;
+    width: 175px;
+    height: 40px;
+    --border-radius: 20px;
+    font-size: 16px;
+    font-weight: 400;
+    color: white;
+    margin: 10px 0px 0px 0px;
+    text-transform: capitalize;
+}
+
+// ---------------------------------------//
+.backgroundColor_image {
+    width: 84px;
+    height: 86px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    opacity: 1;
+}
+
+.description_div {
+    width: 100%;
+    margin: 5px 0px 0px 0px;
+}

@@ -1,0 +1,100 @@
+<ion-header>
+  <div class="headerBackground_div">
+    <div class="userName_div">
+      <p class="welcome_text">{{'Hello' | translate}}, {{userDetail?.username}} 👋</p>
+      <p class="place_text">{{"Let’s find your cozy place to stay" | translate}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="ioncontent">
+  <div class="mainBackground">
+    <div class="mainSelectAll_div" *ngIf="notificationsData.length >0">
+      <div class="selectAll_div">
+        <input class="selectAll_checkBox" type="checkbox" name="selectAllNotifications"
+          [(ngModel)]="selectAllNotification" #selectAllNotifications="ngModel"
+          (ngModelChange)="handleSelectAll($event)" />
+        <p class="selectAll_text">{{'All' | translate}}</p>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <ion-button class="clearAll_btn" (click)="clearAllNotificationsOpen=true">
+          {{'Clear All' | translate}}</ion-button>
+      </div>
+    </div>
+
+    <div class="left w_100">
+      <ion-button class="deleteSelected_btn" *ngIf="notificationsId?.length>0"
+        (click)="deleteNotificationOpen=true">{{'Delete' | translate}} ({{notificationsId?.length}})</ion-button>
+    </div>
+
+    <div class="mainCard">
+      <div class="card" *ngFor="let item of notificationsData">
+        <img class="backgroundColor_image" src="../../../assets/images/image-12.png" />
+
+        <div class="user_div">
+          <input class="checkBox" type="checkbox" [checked]="notificationsId.includes(item?._id) "
+            (click)="handleSelectNotification(item?._id)" />
+          <p class="bookingConfirmed_text" (click)="bookingAndNegotiationType(item)">{{item?.subject}}</p>
+        </div>
+        <p class="message_text" (click)="bookingAndNegotiationType(item)">{{item?.message}}</p>
+        <p class="createdAt_text" (click)="bookingAndNegotiationType(item)">{{moment(item?.sentAt).format("DD-MM-YYYY,
+          hh:mm:ss A")}}</p>
+      </div>
+    </div>
+
+    <div class="noProducts_div" *ngIf="notificationsData.length === 0">
+      <p class="noProducts_text">{{'No Notifications Found' | translate}}</p>
+    </div>
+
+  </div>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>
+
+<ion-modal [isOpen]="clearAllNotificationsOpen" (didDismiss)="clearAllNotificationsClose()" cssClass="calendar">
+  <ng-template>
+    <ion-content class="ion-padding content" style="--background: white !important;">
+      <div class="h_100 w_100 center" style="background: transparent;">
+        <div class="mainIonContent_div3">
+          <img class="backgroundColor_image" src="../../../assets/images/image-12.png" />
+
+          <img class="backgroundColor_image1" src="../../../assets/images/image-11.png" />
+
+          <p class="bookingConfirmed_text1">{{'Clear all' | translate}}?</p>
+          <p class="successfully_text">{{'Are you sure you want to clear all notifications' | translate}}?</p>
+          <div class="center" style="gap: 20px; margin-top: 20px;">
+            <ion-button class="yes_btn" (click)="clearAllNotifications()">
+              {{'Yes, clear all' | translate}}!</ion-button>
+            <ion-button class="login_btn" (click)="clearAllNotificationsClose()">{{'Cancel' | translate}}</ion-button>
+          </div>
+        </div>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<ion-modal [isOpen]="deleteNotificationOpen" (didDismiss)="deleteNotificationClose()" cssClass="calendar">
+  <ng-template>
+    <ion-content class="ion-padding content" style="--background: white !important;">
+      <div class="h_100 w_100 center" style="background: transparent;">
+        <div class="mainIonContent_div3">
+          <img class="backgroundColor_image" src="../../../assets/images/image-12.png" />
+
+          <img class="backgroundColor_image1" src="../../../assets/images/image-11.png" />
+
+          <p class="bookingConfirmed_text1">{{'Delete selected' | translate}}?</p>
+          <p class="successfully_text">
+            {{'Delete' | translate}} {{notificationsId?.length}} {{'notifications' | translate}}?</p>
+          <div class="center" style="gap: 20px; margin-top: 20px;">
+            <ion-button class="yes_btn1" (click)="deleteNotification()">
+              {{'Yes, delete them' | translate}}!</ion-button>
+            <ion-button class="login_btn" (click)="deleteNotificationClose()">{{'Cancel' | translate}}</ion-button>
+          </div>
+        </div>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

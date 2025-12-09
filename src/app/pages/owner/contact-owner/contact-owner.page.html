@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text">{{'Contact' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <form class="w_100" #contactForm="ngForm">
+      <div class="firstName_div">
+        <p class="firstName_text">{{'First Name' | translate}}</p>
+        <ion-input class="username_input" type="text" name="firstName" [(ngModel)]="contactModel.firstName"
+          #firstName="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && firstName?.errors?.['required']">
+          {{'First Name is required' | translate}}.</p>
+      </div>
+
+      <div class="lastName_div">
+        <p class="firstName_text">{{'Last Name' | translate}}</p>
+        <ion-input class="username_input" type="text" name="lastName" [(ngModel)]="contactModel.lastName"
+          #lastName="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && lastName?.errors?.['required']">
+          {{'Last Name is required' | translate}}.</p>
+      </div>
+
+      <div class="lastName_div">
+        <p class="firstName_text">{{'Email Address' | translate}}</p>
+        <ion-input class="username_input" type="email" name="email" pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+          [(ngModel)]="contactModel.email" #email="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && email?.errors?.['required']">{{'Email is required' | translate}}.</p>
+        <p class="validField" *ngIf="submitted && email?.errors?.['pattern']">{{'Invalid your email' | translate}}</p>
+      </div>
+
+      <div class="lastName_div">
+        <p class="firstName_text">{{'Message' | translate}}</p>
+        <textarea class="message_text" rows="5" name="message" [(ngModel)]="contactModel.message" #message="ngModel"
+          required></textarea>
+        <p class="validField" *ngIf="submitted && message?.errors?.['required']">
+          {{'Description is required' | translate}}.</p>
+      </div>
+
+      <ion-button class="save_btn" (click)="createGetIntouch(contactForm)">{{'Get in touch' | translate}}</ion-button>
+    </form>
+  </div>
+</ion-content>

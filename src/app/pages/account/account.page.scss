@@ -1,0 +1,105 @@
+.ioncontent1 {
+    &::part(scroll) {
+        overflow: hidden;
+    }
+}
+
+ion-header {
+    background: #4F58DC !important;
+}
+
+
+.headerBackground_div {
+    background: url('../../../assets/images/headerBackgroundImg.png') no-repeat;
+    width: 100%;
+    height: 135px;
+    background-size: 100% 100%;
+    padding: 20px 20px 20px 20px;
+}
+
+.userName_div {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.welcome_text {
+    font-weight: 600;
+    font-size: 22px;
+    color: white;
+    margin: 0px;
+}
+
+.place_text {
+    font-weight: 400;
+    font-size: 11px;
+    color: white;
+    margin: 10px 0px 0px 0px;
+}
+
+.ioncontent {
+    --padding-top: 0px !important;
+
+    &::part(background) {
+        background: transparent !important;
+    }
+}
+
+.mainBackground {
+    background: white;
+    height: 100%;
+    width: 100%;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    border-radius: 15px;
+    background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    padding: 10px;
+    box-shadow: 0px 0px 8px 0px #00000029;
+    margin-bottom: 20px;
+}
+
+.userCricle_img {
+    width: 40px;
+    height: 40px;
+    color: white;
+}
+
+.mineUserProfile_div {
+    justify-content: flex-start;
+    align-items: center;
+    display: flex;
+}
+
+.userProfile_text {
+    color: white;
+    font-size: 16px;
+    font-style: normal;
+    // font-weight: 700;
+    font-weight: 500;
+    line-height: normal;
+    margin: 0px;
+}
+
+.forward_img {
+    width: 30px;
+    height: 30px;
+    color: white;
+}
+
+.selectLanguage_text {
+    width: 100%;
+    height: 50px;
+    border-radius: 15px;
+    background: none !important;
+    border: 1px solid black;
+    padding: 0px 10px 0px 20px !important;
+    font-size: 13px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 20px 0px;
+}

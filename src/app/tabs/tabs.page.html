@@ -1,0 +1,99 @@
+<ion-tabs (ionTabsWillChange)="selected($event)" *ngIf="userDetail?.type==='TANANT'">
+
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="home">
+      <div class="tabsSelected center" *ngIf="currentTabs==='home'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1selected.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'Home' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='home'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'Home' | translate}}</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="orders">
+      <div class="tabsSelected center" *ngIf="currentTabs==='orders'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2selected.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'Booking' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='orders'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'Booking' | translate}}</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="notification">
+      <div class="tabsSelected center" *ngIf="currentTabs==='notification'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-3selected.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'Notification' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='notification'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-3.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'Notification' | translate}}</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="account">
+      <div class="tabsSelected center" *ngIf="currentTabs==='account'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4selected.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'Account' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='account'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'Account' | translate}}</p>
+      </div>
+    </ion-tab-button>
+  </ion-tab-bar>
+
+</ion-tabs>
+
+<ion-tabs (ionTabsWillChange)="selected($event)" *ngIf="userDetail?.type==='OWNER'">
+
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="home-owner">
+      <div class="tabsSelected center" *ngIf="currentTabs==='home-owner'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1selected.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'Home' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='home-owner'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-1.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'Home' | translate}}</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="orders-owner">
+      <div class="tabsSelected center" *ngIf="currentTabs==='orders-owner'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2selected.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'Booking' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='orders-owner'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-2.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'Booking' | translate}}</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="notification-owner">
+      <div class="tabsSelected center" *ngIf="currentTabs==='notification-owner'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-3selected.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'Notification' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='notification-owner'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-3.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'Notification' | translate}}</p>
+      </div>
+    </ion-tab-button>
+
+    <ion-tab-button tab="account-owner">
+      <div class="tabsSelected center" *ngIf="currentTabs==='account-owner'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4selected.svg"></ion-icon>
+        <p class="tabsSelected_name">{{'Account' | translate}}</p>
+      </div>
+      <div class="tabsSelected center" *ngIf="currentTabs!=='account-owner'">
+        <ion-icon class="icon" aria-hidden="true" src="../../assets/tabsIcon/tabs-icon-4.svg"></ion-icon>
+        <p class="tabsSelected_name1">{{'Account' | translate}}</p>
+      </div>
+    </ion-tab-button>
+  </ion-tab-bar>
+
+</ion-tabs>

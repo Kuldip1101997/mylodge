@@ -1,0 +1,163 @@
+<ion-header>
+  <div class="headerBackground_div">
+    <div class="userName_div">
+      <p class="welcome_text">{{'Hello' | translate}}, {{userDetail?.username}} 👋</p>
+      <p class="place_text">{{"Let’s find your cozy place to stay" | translate}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+
+    <form class="w_100" #locationForm="ngForm">
+      <div class="w_100">
+        <p class="location_text">{{'Location' | translate}}</p>
+        <div class="mainLocation_div">
+          <div class="w_100">
+            <div class="address_div">
+              <div class="location_div">
+                <ion-icon class="map_icon" name="map-outline"></ion-icon>
+                <ion-input class="email_input" type="text" name="address" [(ngModel)]="locationModel.address"
+                  #address="ngModel" required (ngModelChange)="UpdateSearchResults($event)"
+                  (keyup.enter)="filterApi(locationForm)"></ion-input>
+                <ion-icon class="closeIcon_location" name="close" (click)="ResetAddress()"
+                  *ngIf="locationModel.address"></ion-icon>
+              </div>
+              <ion-card class="search_div" *ngIf='showLocation'>
+                <ion-list class="w_100 pad_0">
+                  <ion-item class="search_item" *ngFor='let item of autocompleteItems'
+                    (click)='SelectSearchResult(item)'>
+                    {{item.description}}
+                  </ion-item>
+                </ion-list>
+              </ion-card>
+            </div>
+            <p class="validField" *ngIf="submitted && address?.errors?.['required']">
+              {{'Address is required' | translate}}.
+            </p>
+          </div>
+          <ion-icon class="menu_icon" name="menu-outline" (click)="filterPage()"></ion-icon>
+        </div>
+      </div>
+    </form>
+
+    <p class="propertyType_text">{{'Property List' | translate}}</p>
+
+    <div class="mainCard_div">
+      <app-product-card *ngFor="let item of propertyData" [item]="item"></app-product-card>
+    </div>
+
+    <div class="noProducts_div" *ngIf="propertyData.length === 0">
+      <p class="noProducts_text">{{'No Property' | translate}}</p>
+    </div>
+  </div>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+  <ion-modal [isOpen]="isAlertOpen" (didDismiss)="Close()" cssClass="calendar">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center" style="background: transparent;">
+          <div class="mainIonContent_div2">
+            <img class="backgroundColor_image" src="../../../assets/images/image-1.png" />
+
+            <img class="backgroundColor_image1" src="../../../assets/images/image-2.png" />
+
+            <div class="w_100  flex_col" style="position: relative;">
+              <ion-icon class="close_icon" name="close" (click)="Close()"></ion-icon>
+
+              <form class="w_100" #locationForm="ngForm">
+                <div class="w_100">
+                  <div class="address_div">
+                    <p class="location_text1">{{'Location' | translate}}</p>
+                    <div class="location_div">
+                      <ion-icon class="map_icon" name="map-outline"></ion-icon>
+                      <!-- <img class="location_img" src="../../../assets/images/map.png" /> -->
+                      <ion-input class="email_input1" type="text" name="address" [(ngModel)]="locationModel.address"
+                        #address="ngModel" required (ngModelChange)="UpdateSearchResults($event)"></ion-input>
+                    </div>
+                    <ion-card class="search_div1" *ngIf='showLocation'>
+                      <ion-list class="w_100 pad_0">
+                        <ion-item class="search_item" *ngFor='let item of autocompleteItems'
+                          (click)='SelectSearchResult(item)'>
+                          {{item.description}}
+                        </ion-item>
+                      </ion-list>
+                    </ion-card>
+                  </div>
+                  <p class="validField" *ngIf="submitted && address?.errors?.['required']">
+                    {{'Address is required' | translate}}.
+                  </p>
+                </div>
+
+                <!-- <div class="date_div">
+                  <p class="location_text1">{{'Move in' | translate}}</p>
+                  <div class="location_div">
+                    <img class="location_img" src="../../../assets/images/calendar.png" />
+                    <ion-input class="email_input1" type="date" [placeholder]="'20 - 25 May 2023' | translate"
+                      name="checkindate" [(ngModel)]="locationModel.checkindate" #checkindate="ngModel"
+                      [min]="today"></ion-input>
+                  </div>
+                </div> -->
+
+                <div class="date_div">
+                  <p class="location_text1">{{'Move in' | translate}}</p>
+                  <div class="mainDateInput_div">
+                    <div class="location_div1">
+                      <img class="location_img" src="../../../assets/images/calendar.png" />
+                      <input class="email_input2" type="date" [placeholder]="'20 - 25 May 2023' | translate"
+                        name="checkindate" [(ngModel)]="locationModel.checkindate" #checkindate="ngModel" [min]="today"
+                        (ngModelChange)="locationModel.checkoutdate=''" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- <div class="date_div">
+                  <p class="location_text1">{{'Move out' | translate}}</p>
+                  <div class="location_div">
+                    <img class="location_img" src="../../../assets/images/calendar.png" />
+                    <ion-input class="email_input1" type="date" [placeholder]="'20 - 25 May 2023' | translate"
+                      name="checkoutdate" [(ngModel)]="locationModel.checkoutdate" #checkoutdate="ngModel"
+                      [min]="locationModel.checkindate"></ion-input>
+                  </div>
+                </div> -->
+
+                <div class="date_div">
+                  <p class="location_text1">{{'Move out' | translate}}</p>
+                  <div class="mainDateInput_div">
+                    <div class="location_div1">
+                      <img class="location_img" src="../../../assets/images/calendar.png" />
+                      <input class="email_input2" type="date" [placeholder]="'20 - 25 May 2023' | translate"
+                        name="checkoutdate" [(ngModel)]="locationModel.checkoutdate" #checkoutdate="ngModel"
+                        [min]="locationModel.checkindate" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="date_div">
+                  <p class="location_text1">{{'Guest' | translate}}</p>
+                  <div class="location_div">
+                    <img class="location_img" src="../../../assets/images/profile.png" />
+                    <ion-input class="email_input1" type="number" [placeholder]="'3 person' | translate" name="guest"
+                      [(ngModel)]="locationModel.guest" #guest="ngModel"></ion-input>
+                  </div>
+                </div>
+
+                <div class="btn_div">
+                  <ion-button class="signIn_btn" (click)="filterApi(locationForm)">
+                    {{'Search' | translate}}</ion-button>
+                  <ion-button class="signIn_btn" (click)="Reset()">{{'Reset' | translate}}</ion-button>
+                </div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

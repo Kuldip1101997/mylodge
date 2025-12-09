@@ -1,0 +1,21 @@
+<ion-modal [isOpen]="isAlertOpen" (didDismiss)="Close()" cssClass="calendar">
+  <ng-template>
+    <ion-content class="ion-padding content" style="--background: white !important;">
+      <div class="h_100 w_100 center" style="background: transparent;">
+        <div class="mainIonContent_div">
+          <form class="w_100  flex_col" style="position: relative;" #selectedContryForm="ngForm">
+            <ion-icon class="close_icon" name="close" (click)="Close()"></ion-icon>
+            <div class="ionSelect">
+              <ngx-select-dropdown class="w_100 selectDropdown" [config]="config" name="country"
+                (change)="selectionChanged($event)" [(ngModel)]="selectedContryModel.country"
+                [options]="allContryCode"></ngx-select-dropdown>
+            </div>
+            <div class="center">
+              <ion-button class="login_btn" (click)="submit()">Submit</ion-button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

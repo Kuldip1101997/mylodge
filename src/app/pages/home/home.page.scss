@@ -1,0 +1,322 @@
+.header-md {
+    -webkit-box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12);
+    box-shadow: none !important;
+}
+
+ion-header {
+    background: #4F58DC !important;
+}
+
+.headerBackground_div {
+    background: url('../../../assets/images/headerBackgroundImg.png') no-repeat;
+    width: 100%;
+    height: 135px;
+    background-size: 100% 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding-left: 20px;
+}
+
+.ioncontent1 {
+    height: 100%;
+
+    &::part(scroll) {
+        overflow: hidden;
+    }
+}
+
+.userName_div {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.welcome_text {
+    font-weight: 600;
+    font-size: 22px;
+    color: white;
+    margin: 0px;
+}
+
+.place_text {
+    font-weight: 400;
+    font-size: 11px;
+    color: #E0E2EB;
+    margin: 10px 0px 0px 0px;
+}
+
+.ioncontent {
+    --padding-top: 0px !important;
+}
+
+.mainBackground {
+    --background: white;
+    --padding-top: 0px !important;
+    height: 100%;
+    width: 100%;
+}
+
+.mainCard_div {
+    display: flex !important;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 10px 0px 0px 0px;
+    flex-direction: column;
+}
+
+.propertyType_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.propertyType_text {
+    font-weight: 500;
+    font-size: 20px;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.filter_icon {
+    color: black;
+    font-size: 25px;
+    text-align: end;
+}
+
+.close_icon {
+    position: absolute;
+    top: -26px;
+    right: -5px;
+    font-size: 25px;
+    color: black;
+    z-index: 9999 !important;
+}
+
+.address_div {
+    width: 100%;
+    position: relative;
+}
+
+.location_text {
+    font-weight: 500;
+    font-size: 14px;
+    color: black;
+    margin: 0px 0px 5px 0px;
+}
+
+.location_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    border: 1px solid black;
+    height: 38px;
+    padding: 0px 10px 0px 10px !important;
+    margin: 0px 0px 0px 0px;
+    border-radius: 20px;
+    box-shadow: 0px 4px 4px 0px #00000040;
+}
+
+.location_img {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.email_input {
+    width: 75%;
+    background: none !important;
+    color: #393C47;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.search_div {
+    border: 2px solid #5962ED;
+    border-radius: 5px;
+    box-shadow: none;
+    position: absolute;
+    z-index: 9999;
+    top: 38px;
+    width: 100%;
+    margin: 0px;
+}
+
+.search_div1 {
+    border: 2px solid #5962ED;
+    border-radius: 5px;
+    box-shadow: none;
+    position: absolute;
+    z-index: 9999;
+    top: 70px;
+    width: 100%;
+    margin: 0px;
+}
+
+
+.search_item {
+    font-size: 14px;
+    --min-height: 30px;
+    border-bottom: 1px solid #5962ED;
+    width: 100%;
+    --background: white;
+    color: black;
+    border-right: none !important;
+}
+
+.date_div {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.signIn_btn {
+    --background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    width: 100%;
+    height: 38px;
+    --border-radius: 20px;
+    color: white;
+    font-weight: 400;
+    font-size: 16px;
+    text-align: center;
+    margin: 20px 0px 0px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.noProducts_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 445px;
+}
+
+.noProducts_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    margin: 0px;
+}
+
+.btn_div {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+}
+
+// ---------------//
+
+.mainLocation_div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+}
+
+.map_icon {
+    width: 20px;
+    height: 20px;
+    color: #393C47;
+    margin-right: 10px;
+}
+
+.menu_icon {
+    width: 30px;
+    height: 30px;
+    color: black;
+}
+
+.closeIcon_location {
+    width: 20px;
+    height: 20px;
+    color: black;
+    position: absolute;
+    top: 9px;
+    right: 10px;
+}
+
+.location_text1 {
+    font-weight: 600;
+    font-size: 18px;
+    color: black;
+    margin: 0px 0px 5px 0px;
+}
+
+.email_input1 {
+    width: 100%;
+    background: none !important;
+    color: #393C47;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.backgroundColor_image {
+    width: 129px;
+    height: 120px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.backgroundColor_image1 {
+    width: 111px;
+    height: 99px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+}
+
+.mainDateInput_div {
+    width: 100%;
+    background: white;
+    border: 1px solid black;
+    border-radius: 20px;
+    margin: 5px 0px 0px 0px;
+    box-shadow: 0px 4px 4px 0px #00000040;
+}
+
+.location_div1 {
+    width: 95%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    // border: 1px solid black;
+    height: 38px;
+    padding: 0px 0px 0px 10px !important;
+    margin: 0px 15px 0px 0px;
+    border-radius: 20px;
+    // box-shadow: 0px 4px 4px 0px #00000040;
+}
+
+.email_input2 {
+    width: 100%;
+    background: none !important;
+    color: #393C47;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    // display: flex;
+    // justify-content: flex-start;
+    // align-items: center;
+    outline: none;
+    border: none;
+}

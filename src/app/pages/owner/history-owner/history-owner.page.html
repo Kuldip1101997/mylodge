@@ -1,0 +1,109 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text">{{'History' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;" *ngIf="historyData.length >0">
+    <div class="mainCard_div">
+
+      <div class="card" *ngFor="let item of historyData"
+        (click)="ordersDetailsTenant(item?._id, item?.productDetail?._id)">
+        <!-- [ngStyle]="{'width': width+'px'}" -->
+
+        <img class="backgroundColor_image" src="../../../assets/images/image-8.png" />
+
+        <ion-grid class="pad_0 w_100">
+          <ion-row>
+            <ion-col size="5" class="pad_0">
+              <div class="w_100">
+                <img class="background_img" [src]="item?.property?.image[0]"
+                  onerror="this.src='../../../../assets/images/backgroundImg-1.png'" />
+              </div>
+            </ion-col>
+            <ion-col size="7" class="pad_0">
+              <div style="padding:10px 10px;">
+                <div class="mainChatbox_div">
+                  <p class="name_text">
+                    {{item?.property?.ownername}}</p>
+                </div>
+
+                <div class="w-full">
+                  <div class="moveIn_div">
+                    <p class="moveIn_text">Move in</p>
+                    <p class="moveIn_text">{{moment(item?.checkindate).format("DD MMM YYYY")}}</p>
+                  </div>
+
+                  <div class="moveIn_div">
+                    <p class="moveIn_text">Move out</p>
+                    <p class="moveIn_text">{{moment(item?.checkoutdate).format("DD MMM YYYY")}}</p>
+                  </div>
+
+                  <div class="moveIn_div">
+                    <p class="guest_text">Guest</p>
+                    <p class="guest_text1">{{item?.guest}}</p>
+                  </div>
+                </div>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+      <!-- <div class="card" [ngStyle]="{'width': width+'px'}" *ngFor="let item of historyData">
+        <ion-grid class="pad_0 w_100">
+          <ion-row>
+            <ion-col size="5" class="pad_0">
+              <div class="w_100">
+                <img class="background_img" [src]="item?.property?.image[0]" />
+              </div>
+            </ion-col>
+            <ion-col size="7" class="pad_0">
+              <div style="padding:10px 10px;">
+                <p class="name_text">{{item?.property?.ownername}}</p>
+                <p class="villa_text">{{moment(item?.checkindate).format("DD MMM YYYY")}}</p>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <div class="border_div">
+          <ion-accordion-group class="w_100">
+            <ion-accordion value="first" style="background: white !important;">
+              <ion-item slot="header" color="light">
+                <ion-label>{{'Amenities' | translate}}</ion-label>
+              </ion-item>
+              <div style="padding:5px 10px 10px 10px;" slot="content">
+                <ion-grid class="pad_0">
+                  <ion-row>
+                    <ion-col size="6" class="pad_0" *ngFor="let items of item?.property?.amenities">
+                      <div class="amenities_div">
+                        <img style="width: 20px; height: 20px;" [src]="'../../../assets/icons'+items.icon" />
+                        <p class="villa_text1">{{items?.name | translate}}</p>
+                      </div>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </div>
+            </ion-accordion>
+          </ion-accordion-group>
+        </div>
+      </div> -->
+
+    </div>
+  </div>
+
+  <div class="noProducts_div" *ngIf="historyData.length === 0">
+    <p class="noProducts_text">{{'No history available' | translate}}</p>
+  </div>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

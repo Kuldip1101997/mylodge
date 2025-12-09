@@ -1,0 +1,167 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text">{{'Guest Details' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <form class="w_100" #guestForm="ngForm">
+      <div class="w_100">
+        <ion-input class="fullName_input" type="text" [placeholder]="'Full Name' | translate" name="fullName"
+          [(ngModel)]="guestDetails.fullName" #fullName="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && fullName?.errors?.['required']">
+          {{'Full Name is required' | translate}}.</p>
+      </div>
+
+      <div class="email_div">
+        <ion-input class="fullName_input" type="email" [placeholder]="'Email' | translate" name="email"
+          [(ngModel)]="guestDetails.email" #email="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && email?.errors?.['required']">{{'Email is required' | translate}}.</p>
+      </div>
+
+      <div class="country_input">
+        <ngx-intl-tel-input [cssClass]="'country_input'" [preferredCountries]="preferredCountries"
+          [enableAutoCountrySelect]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+          [searchCountryField]="[ SearchCountryField.Iso2, SearchCountryField.Name]" [selectFirstCountry]="false"
+          [selectedCountryISO]="CountryISO.UnitedKingdom" [maxLength]="15" [phoneValidation]="true"
+          [separateDialCode]="separateDialCode" [numberFormat]="PhoneNumberFormat.National" name="phone"
+          [separateDialCode]="true" [(ngModel)]="guestDetails.phone" (ngModelChange)="changefieldValue($event)"
+          #phone="ngModel">
+        </ngx-intl-tel-input>
+      </div>
+      <p class="validField" *ngIf="submitted && phone?.errors && !phone?.errors?.['validatePhoneNumber']?.['valid']">
+        {{'Phone Number is invalid' | translate}}.
+      </p>
+
+      <p class="purpose_text">{{'Purpose of stay' | translate}}</p>
+
+      <ion-radio-group class="ionRadioGroup" name="stayPurpose" [(ngModel)]="guestDetails.stayPurpose"
+        #stayPurpose="ngModel" required>
+        <ion-radio class="ionRedio" value="Business Travel/ Work" labelPlacement="end">
+          {{'Business Travel/ Work' | translate}}
+        </ion-radio>
+        <ion-radio class="ionRedio" value="Moving to this city or country" labelPlacement="end">
+          {{'Moving to this city or country' | translate}}
+        </ion-radio>
+        <ion-radio class="ionRedio" value="Holiday" labelPlacement="end">{{'Holiday' | translate}}</ion-radio>
+        <ion-radio class="ionRedio" value="Other" labelPlacement="end">{{'Other' | translate}}</ion-radio>
+      </ion-radio-group>
+      <p class="validField" *ngIf="submitted && stayPurpose?.errors?.['required']">
+        {{'Purpose of stay is required' | translate}}.
+      </p>
+
+      <ion-grid class="w_100 pad_0" style="margin-top: 20px">
+        <ion-row>
+          <ion-col size="12" class="pad_0" style="display: flex">
+            <input class="checkBox" name="checkbox" type="checkbox" [(ngModel)]="guestDetails.checkbox"
+              #checkbox="ngModel" />
+            <p class="termsOfService mar_0">{{"I’m booking on behalf of someone else" | translate}}</p>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <div class="w_100" *ngIf="guestDetails.checkbox">
+        <div class="email_div">
+          <ion-input class="fullName_input" type="text" [placeholder]="'Name' | translate" name="name"
+            [(ngModel)]="guestDetails.name" #name="ngModel" [required]="guestDetails.checkbox"></ion-input>
+          <p class="validField" *ngIf="submitted && name?.errors?.['required']">{{'Name is required' | translate}}.</p>
+        </div>
+
+        <div class="email_div">
+          <ion-input class="fullName_input" type="email" [placeholder]="'Email of the guest' | translate"
+            name="guestEmail" [(ngModel)]="guestDetails.guestEmail" #guestEmail="ngModel"
+            [required]="guestDetails.checkbox"></ion-input>
+          <p class="validField" *ngIf="submitted && guestEmail?.errors?.['required']">
+            {{'Email of the guest is required' | translate}}.
+          </p>
+        </div>
+      </div>
+
+      <p class="utilities_text">{{'All utilities are included' | translate}}</p>
+
+      <div class="averageMonthlyRent_div">
+        <p class="averageMonthlyRent_text">{{'Average monthly rent' | translate}}</p>
+        <p class="averageMonthlyRent_text">{{currency | translate}}{{bookingDetails?.finalPrice ||
+          bookingDetails?.price}}</p>
+      </div>
+
+      <div class="booking_div">
+        <p class="booking_text">{{'Total costs' | translate}}</p>
+        <p class="booking_text">{{currency | translate}}{{bookingDetails?.finalPrice || bookingDetails?.price}}</p>
+      </div>
+
+      <div class="center">
+        <ion-button class="book_btn" (click)="createPropertyBooking(guestForm)">{{'Book' | translate}}</ion-button>
+      </div>
+    </form>
+
+
+  </div>
+
+  <ion-modal [isOpen]="createPropertyBookingOpen" (didDismiss)="createPropertyBookingClose()" cssClass="calendar">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center" style="background: transparent;">
+          <div class="mainIonContent_div1">
+            <img class="backgroundColor_image" src="../../../assets/images/image-6.png" />
+
+            <img class="backgroundColor_image1" src="../../../assets/images/image-7.png" />
+
+            <p class="bookingConfirmed_text">{{'Booking Confirmed' | translate}}!</p>
+            <p class="successfully_text">{{'Thank you, Your booking has been successfully created' | translate}}.</p>
+            <div class="center">
+              <ion-button class="login_btn" (click)="createPropertyBookingOk()">{{'OK' | translate}}</ion-button>
+            </div>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal [isOpen]="reviewOpen" (didDismiss)="reviewClose()" cssClass="calendar">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center" style="background: transparent;">
+          <div class="mainIonContent_div">
+            <img class="backgroundColor_image" src="../../../assets/images/image-6.png" />
+
+            <img class="backgroundColor_image1" src="../../../assets/images/image-7.png" />
+
+            <form class="w_100  flex_col" style="position: relative;" #reviewsForm="ngForm">
+              <ion-icon class="close_icon" name="close" (click)="reviewClose()"></ion-icon>
+              <p class="review_text">{{'Leave a Review for My Lodge' | translate}}!</p>
+              <p class="rate_text">{{'How would you rate your experience' | translate}}?</p>
+
+              <div class="w_100">
+                <div class="reviews_div1">
+                  <star-rating [starType]="'svg'" [rating]="reting" name="rating"
+                    (ratingChange)="onRatingChange($event)"></star-rating>
+
+                  <p class="ratedByUsers_text">Rated {{reting}}/5.0 {{'by users' | translate}}</p>
+                </div>
+
+                <textarea class="message_text" [placeholder]="'Your Detailed Review' | translate" rows="5"
+                  name="description" [(ngModel)]="reviewsModel.description" #description="ngModel" required></textarea>
+                <p class="validField" *ngIf="submitted && description?.errors?.['required']">
+                  {{'Description is required' | translate}}.</p>
+
+                <div class="review_btn">
+                  <ion-button class="cancel_btn" (click)="reviewClose()">{{'Cancel' | translate}}</ion-button>
+                  <ion-button class="submit_btn" (click)="createReview(reviewsForm)">
+                    {{'Submit Review' | translate}}</ion-button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

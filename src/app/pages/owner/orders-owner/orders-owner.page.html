@@ -1,0 +1,133 @@
+<ion-header>
+  <div class="headerBackground_div">
+    <div class="userName_div">
+      <p class="welcome_text">{{'Hello' | translate}}, {{userDetail?.username}} 👋</p>
+      <p class="place_text">{{"Let’s find your cozy place to stay" | translate}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="ioncontent">
+  <div class="mainBackground">
+    <div class="mainCard_div">
+      <app-upcomming-booking-card *ngFor="let item of upcommingBookingData" [item]="item"
+        (onReschedule)="onReschedule($event)" (onIssue)="onIssue($event)"></app-upcomming-booking-card>
+    </div>
+    <div class="noProducts_div" *ngIf="upcommingBookingData.length === 0">
+      <p class="noProducts_text">{{'No Booking Available' | translate}}</p>
+    </div>
+  </div>
+
+  <ion-modal [isOpen]="isAlertOpen" (didDismiss)="Close()" cssClass="calendar">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center" style="background: transparent;">
+          <div class="mainIonContent_div6">
+            <img class="backgroundColor_image" src="../../../assets/images/image-13.png" />
+
+            <img class="backgroundColor_image1" src="../../../assets/images/image-14.png" />
+
+            <ion-icon class="close_icon" name="close" (click)="Close()"></ion-icon>
+
+            <form class="w_100" #createBookingForm="ngForm">
+              <p class="price_text">{{currency | translate}} {{rescheduleData?.property?.price}}/ {{'Month' |
+                translate}}</p>
+
+              <!-- <div class="moveIn_div">
+                <p class="moveIn_text">{{'Move in' | translate}}</p>
+                <input class="date_input" type="date" name="checkindate" [(ngModel)]="createBooking.checkindate"
+                  #checkindate="ngModel" required [min]="today" (ngModelChange)="createBooking.rentduedate=''" />
+                <p class="validField" *ngIf="submitted && checkindate?.errors?.['required']">
+                  {{'Move in is required' | translate}}.</p>
+              </div> -->
+
+              <div class="moveIn_div">
+                <p class="moveIn_text">{{'Move in' | translate}}</p>
+                <div class="mainDateInput_div">
+                  <input class="date_input1" type="date" name="checkindate" [(ngModel)]="createBooking.checkindate"
+                    #checkindate="ngModel" required [min]="today" (ngModelChange)="createBooking.checkoutdate=''" />
+                </div>
+                <p class="validField" *ngIf="submitted && checkindate?.errors?.['required']">
+                  {{'Move in is required' | translate}}.</p>
+              </div>
+
+              <!-- <div class="moveIn_div">
+                <p class="moveIn_text">{{'Move out' | translate}}</p>
+                <input class="date_input" type="date" name="checkoutdate" [(ngModel)]="createBooking.checkoutdate"
+                  #checkoutdate="ngModel" required [min]="createBooking?.checkindate"
+                  (ngModelChange)="createBooking.rentduedate=''" />
+                <p class="validField" *ngIf="submitted && checkindate?.errors?.['required']">
+                  {{'Move out is required' | translate}}.</p>
+              </div> -->
+
+              <div class="moveIn_div">
+                <p class="moveIn_text">{{'Move out' | translate}}</p>
+                <div class="mainDateInput_div">
+                  <input class="date_input1" type="date" name="checkoutdate" [(ngModel)]="createBooking.checkoutdate"
+                    #checkoutdate="ngModel" required [min]="createBooking?.checkindate"
+                    (ngModelChange)="createBooking.rentduedate=''" />
+                </div>
+                <p class="validField" *ngIf="submitted && checkoutdate?.errors?.['required']">
+                  {{'Move out is required' | translate}}.</p>
+              </div>
+
+              <div class="person_div">
+                <ion-icon class="person_icon" name="person-circle-outline"></ion-icon>
+                <p class="guests_text">{{'Guests' | translate}}</p>
+                <p class="guests_text1">{{rescheduleData.guest}}</p>
+              </div>
+
+              <p class="utilities_text">{{'All utilities are included' | translate}}</p>
+
+              <!-- <div class="moveIn_div">
+                <p class="moveIn_text">{{'Rent due date' | translate}}</p>
+                <input class="date_input" type="date" name="rentduedate" [(ngModel)]="createBooking.rentduedate"
+                  #rentduedate="ngModel" required [min]="createBooking?.checkindate"
+                  [max]="createBooking.checkoutdate" />
+                <p class="validField" *ngIf="submitted && checkindate?.errors?.['required']">
+                  {{'Rent due date is required' | translate}}.</p>
+              </div> -->
+
+              <!-- <div class="moveIn_div">
+                <p class="moveIn_text">{{'Rent due date' | translate}}</p>
+                <ion-select class="ionSelectOption" [label]="'Rent due date' | translate"
+                  [cancelText]="'CANCEL' | translate" [okText]="'OK' | translate" name="rentduedate"
+                  [(ngModel)]="createBooking.rentduedate" [value]="createBooking.rentduedate">
+                  <ion-select-option *ngFor="let item of selectRentduedate" [value]="item">{{item}}</ion-select-option>
+                </ion-select>
+              </div> -->
+
+              <div class="averageMonthlyRent_div">
+                <p class="averageMonthlyRent_text">{{'Average monthly rent' | translate}}</p>
+                <p class="averageMonthlyRent_text">{{currency | translate}}{{rescheduleData?.negotiatePrice ||
+                  rescheduleData?.property?.price}}</p>
+              </div>
+
+              <div class="averageMonthlyRent_div">
+                <p class="booking_text">{{'Pay upon booking' | translate}}</p>
+                <p class="booking_text">{{currency | translate}}{{rescheduleData?.negotiatePrice ||
+                  rescheduleData?.property?.price}}</p>
+              </div>
+
+              <div class="averageMonthlyRent_div">
+                <p class="booking_text1">{{'Total costs' | translate}}</p>
+                <p class="booking_text1">{{currency | translate}}{{rescheduleData?.negotiatePrice ||
+                  rescheduleData?.property?.price}}</p>
+              </div>
+
+              <div class="continueBooking_div">
+                <ion-button class="continueBooking_btn" (click)="updateBookingById(createBookingForm)">
+                  {{'Confirm Booking' | translate}}</ion-button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

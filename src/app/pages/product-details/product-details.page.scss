@@ -1,0 +1,548 @@
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+ion-toolbar {
+    --background: #5962ED;
+    height: 65px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+    color: white;
+    padding-top: 0px !important;
+}
+
+.mainHeader {
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.welcome_text {
+    font-weight: 500;
+    font-size: 22px;
+    color: white;
+    margin: 0px;
+}
+
+.mainBackground {
+    --background: white;
+    --padding-top: 0px !important;
+    height: 100%;
+    width: 100%;
+}
+
+.carouselImg_div {
+    width: 100%;
+    padding: 20px 20px 0px 20px;
+}
+
+.swiperSlide_img {
+    width: 100% !important;
+    height: 184px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.ownername_text {
+    font-size: 22px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+}
+
+.propertytype_text {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 10px 0px 0px 0px;
+}
+
+.description_text {
+    font-size: 22px;
+    font-weight: 600;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.description_text1 {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 10px 0px 0px 0px;
+}
+
+.card {
+    background: white;
+    width: 100%;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px 0px 0px 0px;
+    overflow: hidden;
+    position: relative;
+}
+
+.price_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.negotiatePrice_text {
+    font-size: 16px;
+    font-weight: 400;
+    color: #5962ED;
+    text-decoration: underline;
+    margin: 0px 0px 0px 0px;
+}
+
+.moveIn_div {
+    width: 100%;
+    margin: 20px 0px 0px 0px;
+}
+
+.moveIn_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.rentduedate_text {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 5px 0px 0px 0px;
+}
+
+.date_input {
+    background: white;
+    width: 100%;
+    color: black;
+    border: 1px solid #000000AB;
+    border-radius: 20px;
+    outline: none;
+    height: 38px;
+    padding: 0px 15px 0px 10px;
+    margin: 5px 0px 0px 0px;
+}
+
+.person_div {
+    width: 100%;
+    margin: 20px 0px 0px 0px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.person_icon {
+    font-size: 20px;
+    color: black;
+}
+
+.guests_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.utilities_text {
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.averageMonthlyRent_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0px 0px 0px;
+}
+
+.averageMonthlyRent_text {
+    font-size: 18px;
+    font-weight: 500;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.booking_text {
+    font-size: 18px;
+    font-weight: 500;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.continueBooking_div {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0px 0px 0px;
+    gap: 10px;
+}
+
+.continueBooking_btn {
+    --background: #5962ED;
+    width: 100%;
+    height: 36px;
+    --border-radius: 20px;
+    font-size: 16px;
+    font-weight: 400;
+    color: white;
+    margin: 0px;
+    text-transform: capitalize;
+}
+
+.apartment_text {
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    text-align: center;
+    margin: 20px 0px 0px 0px;
+}
+
+.amenities_text {
+    font-size: 22px;
+    font-weight: 600;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.icon_img {
+    width: 30px;
+    height: 30px;
+}
+
+.icon_name {
+    font-size: 10px;
+    font-weight: 400;
+    color: black;
+    text-align: center;
+    margin: 10px 0px 0px 0px;
+}
+
+.amenities_div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0px !important;
+    margin-top: 10px;
+}
+
+.neighbourhood_text {
+    font-size: 22px;
+    font-weight: 600;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.neighbourdescription_text {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 10px 0px 0px 0px;
+}
+
+.customerReviews_text {
+    font-size: 22px;
+    font-weight: 600;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.customerReviews_card {
+    // background: #F2F0F2;
+    // padding: 20px;
+    // border-radius: 16px;
+    // margin: 20px 0px 0px 0px;
+    background: white;
+    width: 100%;
+    border: 1px solid #00000099;
+    border-radius: 30px;
+    padding: 20px;
+    margin: 20px 0px 0px 0px;
+    position: relative;
+    overflow: hidden;
+}
+
+.profilePicture_text {
+    height: 25px;
+    width: 25px;
+    background: #A5A1A17A;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+}
+
+.profilePicture_img {
+    height: 25px;
+    width: 25px;
+    border-radius: 100%;
+}
+
+.username_text {
+    font-size: 16px;
+    font-weight: 500;
+    color: black;
+    margin: 0px 0px 5px 5px;
+}
+
+.rating_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.ratedByUsers_text {
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+    color: black;
+    margin: 0px;
+}
+
+.mainRating_div {
+    // width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.maincustomerReviews_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.reviewMessage_text {
+    margin: 10px 0px 0px 0px;
+    font-size: 11px;
+    font-weight: 400;
+    color: black;
+}
+
+.noProducts_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+
+.noProducts_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    margin: 0px;
+}
+
+.utilities_text1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.utilities_div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0px !important;
+}
+
+.utilitiesName_text {
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    margin: 5px 0px 0px 0px;
+}
+
+// ---------------------------//
+
+.mainOwnername_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.price_text1 {
+    font-weight: 600;
+    font-size: 16px;
+    color: #5962ED;
+    margin: 0px;
+}
+
+.utilities_text2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.utilities_div1 {
+    width: 100%;
+    padding: 0px !important;
+    margin-top: 10px;
+}
+
+.utilitiesName_text1 {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.customerReviews_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.mainReviews_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.backgroundColor_image {
+    width: 69px;
+    height: 67px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.backgroundColor_image1 {
+    width: 69px;
+    height: 67px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+}
+
+.backgroundColor_image {
+    width: 69px;
+    height: 67px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.backgroundColor_image1 {
+    width: 69px;
+    height: 67px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+}
+
+.backgroundColor_image2 {
+    width: 129px;
+    height: 120px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    opacity: 1;
+}
+
+.backgroundColor_image3 {
+    width: 129px;
+    height: 120px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    opacity: 1;
+}
+
+.moveIn_text1 {
+    font-size: 18px;
+    font-weight: 500;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.averageMonthlyRent_text1 {
+    font-size: 15px;
+    font-weight: 500;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.booking_text1 {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.close_icon {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    font-size: 25px;
+    color: black;
+    z-index: 9999 !important;
+}
+
+.continueBooking_btn1 {
+    --background: #5962ED;
+    width: 100%;
+    height: 36px;
+    --border-radius: 20px;
+    font-size: 16px;
+    font-weight: 400;
+    color: white;
+    margin: 20px 0px 0px 0px;
+    text-transform: capitalize;
+}
+
+.mainDateInput_div {
+    width: 100%;
+    background: white;
+    border: 1px solid #000000AB;
+    border-radius: 20px;
+    margin: 5px 0px 0px 0px;
+}
+
+.date_input1 {
+    background: transparent;
+    width: 95%;
+    color: black;
+    // border: 1px solid #000000AB;
+    // border-radius: 20px;
+    outline: none;
+    border: none;
+    height: 38px;
+    padding: 0px 0px 0px 10px;
+    margin: 0px 15px 0px 0px;
+}

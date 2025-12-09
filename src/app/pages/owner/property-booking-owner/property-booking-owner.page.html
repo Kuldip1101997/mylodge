@@ -1,0 +1,116 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text">{{'Property Details' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div class="carouselImg_div">
+    <swiper-container [modules]="swiperModules" [options]="options" pagination="true" autoplay="true"
+      centered-slides="true" autoplay-delay="2500" autoplay-disable-on-interaction="false" spacebetween="10">
+      <swiper-slide *ngFor="let item of propertyDetailList?.image">
+        <div class="center">
+          <img class="swiperSlide_img" [src]="item?.base64Data || item?.imageUrl" />
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+
+  <div style="padding: 20px;">
+    <div class="mainOwnername_div">
+      <p class="ownername_text">{{propertyDetailList?.ownername}}</p>
+      <p class="price_text1">{{currency | translate}}{{propertyDetailList?.price}}/{{'Month' | translate}}</p>
+    </div>
+    <p class="propertytype_text">{{propertyDetailList?.address}}</p>
+    <p class="propertytype_text">{{propertyDetailList?.propertytype}}</p>
+    <p class="description_text">{{'Description' | translate}}</p>
+    <p class="description_text1">{{propertyDetailList?.description}}</p>
+
+    <p class="amenities_text">{{'Amenities' | translate}}</p>
+
+    <ion-grid class="pad_0">
+      <ion-row>
+        <ion-col size="3" class="amenities_div" *ngFor="let item of propertyDetailList?.amenities">
+          <img class="icon_img" [src]="'../../../assets/icons'+item.icon" />
+          <p class="icon_name">{{item?.name | translate}}</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <p class="utilities_text2">{{'Utilities' | translate}}</p>
+
+    <ion-grid class="pad_0">
+      <ion-row>
+        <ion-col size="12" class="utilities_div1" *ngFor="let item of propertyDetailList?.utilities">
+          <p class="utilitiesName_text1">{{item?.name | translate}}</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <p class="neighbourhood_text">{{'Neighbourhood' | translate}}</p>
+    <p class="neighbourdescription_text">{{propertyDetailList?.neighbourdescription}}</p>
+
+    <!-- <p class="price_text">{{currency | translate}} {{propertyDetailList?.price}}/ {{'Month' | translate}}</p> -->
+
+    <div class="averageMonthlyRent_div">
+      <p class="averageMonthlyRent_text">{{'Average monthly rent' | translate}}</p>
+      <p class="averageMonthlyRent_text1">{{currency | translate}}{{propertyDetailList?.price}}</p>
+    </div>
+
+    <div class="averageMonthlyRent_div">
+      <p class="payUponBooking_text">{{'Pay upon booking' | translate}}</p>
+      <p class="payUponBooking_text1">{{currency | translate}}{{propertyDetailList?.price}}</p>
+    </div>
+
+    <div class="averageMonthlyRent_div">
+      <p class="totalCosts_text">{{'Total costs' | translate}}</p>
+      <p class="totalCosts_text1">{{currency | translate}}{{propertyDetailList?.price}}</p>
+    </div>
+
+    <p class="confirmedInstantly_text">
+      {{'When you book this apartment, your reservation will be confirmed instantly' | translate}}</p>
+
+
+    <!-- <div class="card">
+      <p class="price_text">{{currency | translate}} {{propertyDetailList?.price}}/ {{'Month' | translate}}</p>
+
+      <div class="averageMonthlyRent_div">
+        <p class="averageMonthlyRent_text">{{'Average monthly rent' | translate}}</p>
+        <p class="averageMonthlyRent_text">{{currency | translate}}{{propertyDetailList?.price}}</p>
+      </div>
+
+      <div class="averageMonthlyRent_div">
+        <p class="payUponBooking_text">{{'Pay upon booking' | translate}}</p>
+        <p class="payUponBooking_text">{{currency | translate}}{{propertyDetailList?.price}}</p>
+      </div>
+
+      <div class="averageMonthlyRent_div">
+        <p class="payUponBooking_text">{{'Total costs' | translate}}</p>
+        <p class="payUponBooking_text">{{currency | translate}}{{propertyDetailList?.price}}</p>
+      </div>
+
+      <p class="confirmedInstantly_text">
+        {{'When you book this apartment, your reservation will be confirmed instantly' | translate}}</p>
+    </div> -->
+
+
+
+    <!-- <p class="utilities_text">{{'Utilities' | translate}}</p>
+
+    <div class="utilities_div" *ngFor="let item of propertyDetailList?.utilities">
+      <li class="utilitiesName_text">{{item?.name | translate}}</li>
+    </div> -->
+
+
+
+    <div class="center">
+      <ion-button *ngIf="!slug" class="save_btn" (click)="createProperty()">{{'Submit' | translate}}</ion-button>
+      <ion-button *ngIf="slug" class="save_btn" (click)="updateProperty()">{{'Update' | translate}}</ion-button>
+    </div>
+  </div>
+</ion-content>

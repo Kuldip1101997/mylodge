@@ -1,0 +1,103 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text">{{'Profile' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <form class="w_100" #profileForm="ngForm">
+      <div class="w_100">
+        <ion-input [readonly]="!isEdit" class="username_input" type="text" [placeholder]="'Name' | translate"
+          name="username" [(ngModel)]="profileModel.username" #username="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && username?.errors?.['required']">
+          {{'Name is required' | translate}}.
+        </p>
+      </div>
+
+      <div class="w_100">
+        <ion-input [readonly]="!isEdit" class="email_input" type="email" [placeholder]="'Email' | translate"
+          name="email" pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" [(ngModel)]="profileModel.email"
+          #email="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && email?.errors?.['required']">{{'Email is required' | translate}}.</p>
+        <p class="validField" *ngIf="submitted && email?.errors?.['pattern']">{{'Invalid your email' | translate}}</p>
+      </div>
+
+      <div class="w_100">
+        <div class="country_input">
+          <ngx-intl-tel-input [cssClass]="'country_input'" [preferredCountries]="preferredCountries"
+            [disabled]="!isEdit" [enableAutoCountrySelect]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+            [searchCountryField]="[ SearchCountryField.Iso2, SearchCountryField.Name]" [selectFirstCountry]="false"
+            [selectedCountryISO]="CountryISO.UnitedKingdom" [maxLength]="15" [phoneValidation]="true"
+            [separateDialCode]="separateDialCode" [numberFormat]="PhoneNumberFormat.National" name="phone"
+            [separateDialCode]="true" [(ngModel)]="profileModel.phone" (ngModelChange)="changefieldValue($event)"
+            #phone="ngModel">
+          </ngx-intl-tel-input>
+        </div>
+        <p class="validField" *ngIf="submitted && phone?.errors && !phone?.errors?.['validatePhoneNumber']?.['valid']">
+          {{'Phone Number is invalid' | translate}}.
+        </p>
+      </div>
+
+      <div class="w_100">
+        <ion-input [readonly]="!isEdit" class="email_input" type="text" [placeholder]="'Address' | translate"
+          name="address" [(ngModel)]="profileModel.address" #address="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && address?.errors?.['required']">
+          {{'Address is required' | translate}}.
+        </p>
+      </div>
+
+      <div class="w_100">
+        <ion-input [readonly]="!isEdit" class="email_input" type="text" [placeholder]="'Pincode' | translate"
+          name="pincode" [(ngModel)]="profileModel.pincode" #pincode="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && pincode?.errors?.['required']">
+          {{'Pincode is required' | translate}}.
+        </p>
+      </div>
+
+      <div class="w_100">
+        <ion-input [readonly]="!isEdit" class="email_input" type="text"
+          [placeholder]="'state ID, Passport or Driver License Name' | translate" name="ID_name"
+          [(ngModel)]="profileModel.ID_name" #ID_name="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && ID_name?.errors?.['required']">
+          {{'ID Name is required' | translate}}.
+        </p>
+      </div>
+
+      <div class="ownername_div">
+        <ion-grid class="pad_0">
+          <ion-row>
+            <ion-col size="6" class="openImg_div" *ngIf="isEdit">
+              <input #fileInput type="file" hidden (change)="onFileChange($event)" accept=".pdf" />
+              <div class="center flex_col" (click)="triggerFileInput()">
+                <div class="editIcon_div1">
+                  <ion-icon class="editIcon" name="cloud-upload"></ion-icon>
+                </div>
+                <p class="uploadImage_text">{{'state ID, Passport or Driver License' | translate}}</p>
+              </div>
+            </ion-col>
+            <ion-col size="6" class="openImg_div1" *ngIf="fileOpenUrl || profileData?.ID_pdf">
+              <div class="center flex_col" (click)="openDocument()">
+                <!-- <div class="editIcon_div1"> -->
+                <ion-icon class="editIcon1" name="document"></ion-icon>
+                <!-- </div> -->
+                <p class="uploadImage_text">Pdf file open</p>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+      <ion-button *ngIf="isEdit" class="save_btn" (click)="updateProfile(profileForm)">
+        {{'Save' | translate}}</ion-button>
+      <ion-button *ngIf="!isEdit" class="save_btn" (click)="isEdit = true">{{'Edit' | translate}}</ion-button>
+    </form>
+
+
+  </div>
+</ion-content>

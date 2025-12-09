@@ -1,0 +1,160 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text" *ngIf="!slug">{{'Add Property' | translate}}</p>
+        <p class="welcome_text" *ngIf="slug">{{'Update Property' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <form class="w_100" #propertyDetailsForm="ngForm">
+      <div class="w_100">
+        <ion-input class="username_input" type="text" [placeholder]="'Owner Name' | translate" name="ownername"
+          [(ngModel)]="propertyDetailsModel.ownername" #ownername="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && ownername?.errors?.['required']">
+          {{'Owner Name is required' | translate}}.</p>
+      </div>
+
+      <div class="ownername_div">
+        <ion-input class="username_input" type="text" [placeholder]="'Property Type' | translate" name="propertytype"
+          [(ngModel)]="propertyDetailsModel.propertytype" #propertytype="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && propertytype?.errors?.['required']">
+          {{'Property Type is required' | translate}}.</p>
+      </div>
+
+      <div class="ownername_div">
+        <div class="address_div">
+          <ion-input class="username_input" type="text" [placeholder]="'Property Location' | translate" name="address"
+            [(ngModel)]="propertyDetailsModel.address" #address="ngModel" required
+            (ngModelChange)="UpdateSearchResults($event)"></ion-input>
+          <ion-card class="search_div" *ngIf='showLocation'>
+            <ion-list class="w_100 pad_0">
+              <ion-item class="search_item" *ngFor='let item of autocompleteItems' (click)='SelectSearchResult(item)'>
+                {{item.description}}
+              </ion-item>
+            </ion-list>
+          </ion-card>
+        </div>
+        <p class="validField" *ngIf="submitted && address?.errors?.['required']">
+          {{'Address is required' | translate}}.
+        </p>
+      </div>
+
+      <div class="w_100">
+        <div class="country_input">
+          <ngx-intl-tel-input [cssClass]="'country_input'" [preferredCountries]="preferredCountries"
+            [enableAutoCountrySelect]="true" [enablePlaceholder]="true" [searchCountryFlag]="true"
+            [searchCountryField]="[ SearchCountryField.Iso2, SearchCountryField.Name]" [selectFirstCountry]="false"
+            [selectedCountryISO]="CountryISO.UnitedKingdom" [maxLength]="maxLength" [phoneValidation]="true"
+            [separateDialCode]="separateDialCode" [numberFormat]="PhoneNumberFormat.National" name="phone"
+            [separateDialCode]="true" [(ngModel)]="propertyDetailsModel.phone"
+            (ngModelChange)="changefieldValue($event)" #phone="ngModel">
+          </ngx-intl-tel-input>
+        </div>
+        <p class="validField" *ngIf="submitted && phone?.errors && !phone?.errors?.['validatePhoneNumber']?.['valid']">
+          {{'Phone Number is invalid' | translate}}.
+        </p>
+      </div>
+
+      <div class="ownername_div">
+        <ion-input class="username_input" type="number" [placeholder]="'Price' | translate" name="price"
+          [(ngModel)]="propertyDetailsModel.price" #price="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && price?.errors?.['required']">{{'Price is required' | translate}}.</p>
+      </div>
+
+      <div class="ownername_div">
+        <ion-select class="ionSelectOption" [label]="'Rent due date' | translate" [cancelText]="'CANCEL' | translate"
+          [okText]="'OK' | translate" name="rentduedate" [(ngModel)]="propertyDetailsModel.rentduedate"
+          [value]="propertyDetailsModel.rentduedate">
+          <ion-select-option *ngFor="let item of selectRentduedate" [value]="item">{{item}}</ion-select-option>
+        </ion-select>
+      </div>
+
+      <div class="ownername_div">
+        <ion-input class="username_input" type="number" [placeholder]="'Late Fee' | translate" name="lateFee"
+          [(ngModel)]="propertyDetailsModel.lateFee" #lateFee="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && lateFee?.errors?.['required']">{{'Late Fee is required' | translate}}.
+        </p>
+      </div>
+
+      <div class="ownername_div">
+        <textarea class="message_text" [placeholder]="'Description' | translate" rows="2" name="description"
+          [(ngModel)]="propertyDetailsModel.description" #description="ngModel" required></textarea>
+        <p class="validField" *ngIf="submitted && description?.errors?.['required']">
+          {{'Description is required' | translate}}.</p>
+      </div>
+
+      <div class="ownername_div">
+        <ion-grid class="pad_0">
+          <ion-row>
+            <ion-col size="6" class="center openImg_div" style=" position:relative;"
+              *ngFor="let item of propertyDetailsModel.image">
+              <ion-icon name="close-circle" class="closeCircle_icon" (click)="removeImage(item)"></ion-icon>
+              <img class="profile_img1" [src]="item?.base64Data || item?.imageUrl" />
+            </ion-col>
+            <ion-col size="6" class="openImg_div">
+              <div class="center flex_col">
+                <div class="editIcon_div1" (click)="takePicture()">
+                  <ion-icon class="editIcon" name="add-outline"></ion-icon>
+                </div>
+                <p class="uploadImage_text">{{'Upload Image' | translate}}</p>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+
+      <div class="ownername_div">
+        <textarea class="message_text" [placeholder]="'Property Description' | translate" rows="2"
+          name="neighbourdescription" [(ngModel)]="propertyDetailsModel.neighbourdescription"
+          #neighbourdescription="ngModel" required></textarea>
+        <p class="validField" *ngIf="submitted && neighbourdescription?.errors?.['required']">
+          {{'Property Description is required' | translate}}.</p>
+      </div>
+
+      <div class="ownername_div">
+        <ion-select class="ionSelectOption" [label]="'Select Amenities' | translate" [cancelText]="'CANCEL' | translate"
+          [okText]="'OK' | translate" name="amenities" [(ngModel)]="propertyDetailsModel.amenities"
+          [value]="propertyDetailsModel.amenities" [multiple]="true" (ngModelChange)="selectedameneties($event)">
+          <ion-select-option *ngFor="let item of selectameneties" [value]="item.name">{{item.name |
+            translate}}</ion-select-option>
+        </ion-select>
+      </div>
+
+      <div class="ownername_div">
+        <ion-select class="ionSelectOption" [label]="'Select Utilities' | translate" [cancelText]="'CANCEL' | translate"
+          [okText]="'OK' | translate" name="utilities" [(ngModel)]="propertyDetailsModel.utilities"
+          [value]="propertyDetailsModel.utilities" [multiple]="true" (ngModelChange)="selectedUtilities($event)">
+          <ion-select-option *ngFor="let item of selectutilities" [value]="item.name">{{item.name |
+            translate}}</ion-select-option>
+        </ion-select>
+        <div class="selectUtilities_div">
+          <div class="selectUtilitiesBorder_div" *ngFor="let item of utilitiess">
+            <P class="selectUtilities_text">{{item?.name}}</P>
+            <ion-input class="amount_input" type="number" [placeholder]="'Fee' | translate" [name]="item?.name"
+              [(ngModel)]="item.fee" (ngModelChange)="selectedUtilitiesFee($event,item)"></ion-input>
+            <!-- <p class="validField" *ngIf="submitted && amountFee?.errors?.['required']">{{'Amount Fee is required' |
+              translate}}.
+            </p> -->
+          </div>
+
+          <!-- <P class="selectUtilities_text">1</P> -->
+        </div>
+      </div>
+
+      <div class="ownername_div">
+        <ion-input class="username_input" type="number" [placeholder]="'Maximum guest' | translate" name="maxGuest"
+          [(ngModel)]="propertyDetailsModel.maxGuest" #maxGuest="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && maxGuest?.errors?.['required']">
+          {{'Maximum guest is required' | translate}}.</p>
+      </div>
+
+      <ion-button class="save_btn" (click)="preview(propertyDetailsForm)">{{'Preview' | translate}}</ion-button>
+    </form>
+  </div>
+</ion-content>

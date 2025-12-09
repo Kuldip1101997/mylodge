@@ -1,0 +1,141 @@
+.card {
+    background: white;
+    // --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    // --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+    // box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+    border: 1px solid #000000B0;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.background_img {
+    // height: 120px;
+    height: 127px;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 10px 0px 0px 0px;
+}
+
+.name_text {
+    font-size: 15px;
+    font-weight: 500;
+    color: black;
+    margin: 0px 0px 10px 0px;
+}
+
+.villa_text {
+    font-size: 12px;
+    font-weight: 400;
+    color: #000000CC;
+    margin: 0px;
+}
+
+.price_text {
+    font-size: 15px;
+    font-weight: 600;
+    color: black;
+    margin: 10px 0px 0px 0px;
+}
+
+.ownername_div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.villa_div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0px 20px 0px;
+}
+
+.border_div {
+    border-top: 2px solid black;
+}
+
+.amenities_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+// --------------------//
+
+.mainAmenitiesAndUtilities_bg {
+    background: #5962ED;
+    width: 100%;
+    height: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 0px 10px;
+}
+
+.mainAmenities_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+}
+
+.amenities_text {
+    font-weight: 400;
+    font-size: 13px;
+    color: white;
+    margin: 0px;
+}
+
+.down_icon {
+    font-size: 13px;
+    color: white;
+}
+
+ion-popover {
+    --width: 140px;
+    --background: white;
+}
+
+.villa_text1 {
+    font-size: 10px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+}
+
+.close_icon {
+    width: 15px;
+    height: 15px;
+    color: black;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.amenities_div1 {
+    padding: 10px;
+    border: 1px solid #0000004D;
+    border-radius: 10px;
+    background: white;
+}
+
+.backgroundColor_image {
+    width: 55px;
+    height: 53px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.ionPopoverContent {
+    &::part(scroll) {
+        --padding-top: 0px !important;
+    }
+}

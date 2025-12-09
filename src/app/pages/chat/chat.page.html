@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <img class="user_img" [src]="threads?.owner?.avatar || threads?.property_owner_avatar"
+          onerror="this.src='../../../assets/images/image.jpg'" />
+        <p class="welcome_text">{{threads?.owner?.name || threads?.property_owner_name || "Property Owner"}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+
+    <ion-grid class="pad_0">
+      <ion-row class="center">
+        <ion-col class="pad_0" size="12" sizeLg="6">
+          <!-- <div style="padding: 20px 10px"> -->
+          <div *ngFor="let item of messagesData; let i =index">
+            <div *ngIf="userDetail._id!==item?.sender?._id" class="message_div1">
+              <div class="areYouThere_div">
+                <p class="areYouThere_text" style="color: black;">{{item?.content}}</p>
+                <p class="messageTime" style="color: black;">{{moment(item?.createdAt).format('h:mm:ss a')}}</p>
+              </div>
+            </div>
+            <div *ngIf="userDetail._id===item?.sender?._id" class="message_div">
+              <div class=" areYouThere_div1">
+                <p class="areYouThere_text MicrosoftSansSerif">{{item?.content}}</p>
+                <p class="messageTime">{{moment(item?.createdAt).format('h:mm:ss a')}}</p>
+              </div>
+            </div>
+          </div>
+          <!-- </div> -->
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>
+
+<div class="mineBackground1" style="padding: 20px 10px;">
+  <ion-grid class="pad_0">
+    <ion-row class="center">
+      <ion-col class="pad_0" size="12" sizeLg="6">
+        <div style="position: relative;">
+          <ion-input class="email" type="text" [placeholder]="'Text here' | translate" name="textHere"
+            [(ngModel)]="textHere"></ion-input>
+
+          <ion-button class="send_div center" (click)="createChat()" [disabled]="!textHere">
+            <ion-icon name="send" class="send_icon"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</div>

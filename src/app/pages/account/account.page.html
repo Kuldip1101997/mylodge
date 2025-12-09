@@ -1,0 +1,107 @@
+<ion-header>
+  <div class="headerBackground_div">
+    <div class="userName_div">
+      <p class="welcome_text">{{'Hello' | translate}}, {{userDetail?.username}} 👋</p>
+      <p class="place_text">{{"Let’s find your cozy place to stay" | translate}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="ioncontent">
+  <div class="mainBackground">
+
+    <ion-select class="selectLanguage_text" [label]="'Your Language' | translate" [value]="langSelected"
+      (ionChange)="handleChange($event.target.value)" [cancelText]="'CANCEL' | translate" [okText]="'OK' | translate">
+      <ion-select-option value="en">English</ion-select-option>
+      <ion-select-option value="fr">French</ion-select-option>
+    </ion-select>
+
+    <div class="card" (click)="userProfilePage()">
+      <ion-grid class="pad_0 w_100">
+        <ion-row>
+          <ion-col size="3" class="pad_0 center">
+            <ion-icon class="userCricle_img" name="person-circle"></ion-icon>
+          </ion-col>
+          <ion-col size="7" class="pad_0 mineUserProfile_div">
+            <p class="userProfile_text">{{'User Profile' | translate}}</p>
+          </ion-col>
+          <ion-col size="2" class="pad_0 center">
+            <ion-icon class="forward_img" name="chevron-forward"></ion-icon>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <div class="card" (click)="historyPage()">
+      <ion-grid class="pad_0 w_100">
+        <ion-row>
+          <ion-col size="3" class="pad_0 center">
+            <ion-icon class="userCricle_img" name="receipt-outline"></ion-icon>
+          </ion-col>
+          <ion-col size="7" class="pad_0 mineUserProfile_div">
+            <p class="userProfile_text">{{'History' | translate}}</p>
+          </ion-col>
+          <ion-col size="2" class="pad_0 center">
+            <ion-icon class="forward_img" name="chevron-forward"></ion-icon>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <div class="card" (click)="contactPage()">
+      <ion-grid class="pad_0 w_100">
+        <ion-row>
+          <ion-col size="3" class="pad_0 center">
+            <ion-icon class="userCricle_img" name="person-circle"></ion-icon>
+          </ion-col>
+          <ion-col size="7" class="pad_0 mineUserProfile_div">
+            <p class="userProfile_text">{{'Contact' | translate}}</p>
+          </ion-col>
+          <ion-col size="2" class="pad_0 center">
+            <ion-icon class="forward_img" name="chevron-forward"></ion-icon>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <div class="card" (click)="logOut()">
+      <ion-grid class="pad_0 w_100">
+        <ion-row>
+          <ion-col size="3" class="pad_0 center">
+            <ion-icon class="userCricle_img" name="log-out-outline"></ion-icon>
+          </ion-col>
+          <ion-col size="7" class="pad_0 mineUserProfile_div">
+            <p class="userProfile_text">{{'Log out' | translate}}</p>
+          </ion-col>
+          <ion-col size="2" class="pad_0 center">
+            <ion-icon class="forward_img" name="chevron-forward"></ion-icon>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <div class="card" (click)="deleteAccount()">
+      <ion-grid class="pad_0 w_100">
+        <ion-row>
+          <ion-col size="3" class="pad_0 center">
+            <ion-icon class="userCricle_img" name="trash-outline"></ion-icon>
+          </ion-col>
+          <ion-col size="7" class="pad_0 mineUserProfile_div">
+            <p class="userProfile_text">{{'Delete Account' | translate}}</p>
+          </ion-col>
+          <ion-col size="2" class="pad_0 center">
+            <ion-icon class="forward_img" name="chevron-forward"></ion-icon>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-alert isOpen={{openalert}} class="custom-alert" [header]="'Are you sure you want to log out ?' | translate"
+  [buttons]="alertButtons" (didDismiss)="openalert=false" mode="ios"></ion-alert>
+
+<ion-alert isOpen={{deleteAccountpopup}} class="custom-alert"
+  [header]="'Do you want to delete your account permanently?' | translate" (didDismiss)="deleteAccountpopup=false"
+  [buttons]="alertButtonss" mode="ios"></ion-alert>

@@ -1,0 +1,623 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+@import 'css-star-rating/scss/star-rating';
+
+body {
+    font-family: "Inter", sans-serif !important;
+}
+
+html.md {
+    --ion-default-font: "Inter", sans-serif !important;
+    // --ion-default-font: "Roboto", "Helvetica Neue", sans-serif;
+}
+
+html {
+    --ion-dynamic-font: -apple-system-body;
+    --ion-font-family: var(--ion-default-font);
+}
+
+.Lato {
+    font-family: "Lato", sans-serif !important;
+}
+
+.center {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+.right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.end {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.left {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.h_100 {
+    height: 100% !important;
+}
+
+.w_100 {
+    width: 100% !important;
+}
+
+.pad_0 {
+    padding: 0px !important;
+}
+
+.mar_0 {
+    margin: 0px !important;
+}
+
+.d_flex {
+    display: flex !important;
+}
+
+.absolute {
+    position: absolute;
+}
+
+.flex_col {
+    flex-direction: column;
+}
+
+.f_300 {
+    font-weight: 300;
+}
+
+.f_400 {
+    font-weight: 400;
+}
+
+.f_500 {
+    font-weight: 500;
+}
+
+.f_600 {
+    font-weight: 600;
+}
+
+.f_700 {
+    font-weight: 700;
+}
+
+.f_800 {
+    font-weight: 800;
+}
+
+.f_900 {
+    font-weight: 900;
+}
+
+.f_bold {
+    font-weight: bold;
+}
+
+.fs_10 {
+    font-size: 10px !important;
+}
+
+.fs_12 {
+    font-size: 12px !important;
+}
+
+.fs_14 {
+    font-size: 14px !important;
+}
+
+.fs_16 {
+    font-size: 16px !important;
+}
+
+.fs_18 {
+    font-size: 18px !important;
+}
+
+.fs_20 {
+    font-size: 20px !important;
+}
+
+.validField {
+    font-size: 16px;
+    color: red;
+    margin: 0%;
+    margin-top: 5px !important;
+}
+
+.calendar {
+    --border-radius: 16px;
+    --background: transparent;
+
+    ion-content {
+        &::part(background) {
+            --background: transparent !important;
+            box-shadow: none !important;
+        }
+    }
+}
+
+// .mainIonContent_div {
+//     background: white;
+//     padding: 10px 20px 20px 20px;
+//     border-radius: 16px;
+//     width: 100%;
+//     max-height: 600px;
+//     overflow: auto;
+// }
+
+ion-header {
+    padding-top: var(--safe-area-inset-top) !important;
+}
+
+ion-content {
+    --padding-top: var(--safe-area-inset-top) !important;
+
+    &::part(background) {
+        // --background: transparent !important;
+        // box-shadow: none !important;
+        --padding-top: var(--safe-area-inset-top) !important;
+    }
+}
+
+.sc-ion-alert-ios-h {
+    --background: white !important;
+    --max-width: clamp(270px, 16.875rem, 324px);
+    --backdrop-opacity: var(--ion-backdrop-opacity, 0.3);
+    font-size: max(14px, 0.875rem);
+}
+
+.alert-button.sc-ion-alert-ios {
+    // -webkit-padding-start: 8px;
+    // padding-inline-start: 8px;
+    // -webkit-padding-end: 8px;
+    // padding-inline-end: 8px;
+    // margin-left: 0;
+    // margin-right: 0;
+    // margin-top: 0;
+    // margin-bottom: 0;
+    // border-radius: 0;
+    // -ms-flex: 1 1 auto;
+    // flex: 1 1 auto;
+    // min-width: 50%;
+    // height: max(44px, 2.75rem);
+    border-top: 1px solid black !important;
+    border-right: 1px solid black !important;
+    // border-left: 1px solid black !important;
+    // background-color: transparent;
+    color: black;
+    // font-size: max(17px, 1.0625rem);
+    // overflow: hidden;
+}
+
+.alert-title.sc-ion-alert-ios {
+    margin-top: 8px;
+    color: black !important;
+    font-size: max(17px, 1.0625rem);
+    font-weight: 600;
+}
+
+.alert-button.sc-ion-alert-ios:last-child {
+    border-right: 0 !important;
+    font-weight: bold;
+}
+
+.alert-checkbox-label.sc-ion-alert-ios {
+    color: black !important;
+}
+
+.alert-checkbox-icon.sc-ion-alert-ios {
+    background-color: white !important;
+}
+
+.alert-radio-label.sc-ion-alert-ios {
+    color: black !important;
+}
+
+.alert-radio-icon.sc-ion-alert-ios {
+    background-color: white !important;
+}
+
+
+.ion-color-light {
+    --ion-color-base: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    --ion-color-base-rgb: var(--ion-color-light-rgb, 244, 245, 248) !important;
+    --ion-color-contrast: white !important;
+    --ion-color-contrast-rgb: var(--ion-color-light-contrast-rgb, 0, 0, 0) !important;
+    --ion-color-shade: var(--ion-color-light-shade, #d7d8da) !important;
+    --ion-color-tint: var(--ion-color-light-tint, #f5f6f9) !important;
+
+    // --ion-color-base: var(--ion-color-light, #f4f5f8) !important;
+    // --ion-color-base-rgb: var(--ion-color-light-rgb, 244, 245, 248) !important;
+    // --ion-color-contrast: var(--ion-color-light-contrast, #000) !important;
+    // --ion-color-contrast-rgb: var(--ion-color-light-contrast-rgb, 0, 0, 0) !important;
+    // --ion-color-shade: var(--ion-color-light-shade, #d7d8da) !important;
+    // --ion-color-tint: var(--ion-color-light-tint, #f5f6f9) !important;
+}
+
+.mainIonContent_div {
+    background: white !important;
+    padding: 30px 20px 20px 20px;
+    border: 1px solid #00000099;
+    border-radius: 20px;
+    width: 100%;
+    // max-height: 600px;
+    overflow: auto;
+    position: relative;
+}
+
+.mainIonContent_div1 {
+    background: white !important;
+    padding: 20px 20px 20px 20px;
+    border: 1px solid #00000099;
+    border-radius: 20px;
+    width: 100%;
+    // max-height: 600px;
+    overflow: auto;
+    position: relative;
+}
+
+.mainIonContent_div2 {
+    // background: #F2F0F2 !important;
+    background: white !important;
+    padding: 30px 20px 20px 20px;
+    // border-radius: 16px;
+    border-radius: 20px;
+    width: 100%;
+    // max-height: 600px;
+    overflow: auto;
+    position: relative;
+}
+
+.mainIonContent_div3 {
+    background: white !important;
+    padding: 20px 20px 20px 20px;
+    border: 1px solid #00000099;
+    border-radius: 20px;
+    width: 100%;
+    // max-height: 600px;
+    overflow: hidden;
+    position: relative;
+}
+
+.mainIonContent_div4 {
+    background: white !important;
+    width: 100%;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px 0px 0px 0px;
+    // max-height: 600px;
+    overflow: auto;
+    position: relative;
+}
+
+.mainIonContent_div5 {
+    background: white !important;
+    padding: 20px 20px 20px 20px;
+    border: 1px solid #00000099;
+    border-radius: 20px;
+    width: 100%;
+    // max-height: 600px;
+    overflow: hidden;
+    position: relative;
+}
+
+.mainIonContent_div6 {
+    background: white !important;
+    padding: 30px 20px 20px 20px;
+    border-radius: 20px;
+    width: 100%;
+    // max-height: 600px;
+    overflow: hidden;
+    position: relative;
+}
+
+.mainIonContent_div7 {
+    background: white !important;
+    padding: 30px 20px 20px 20px;
+    border-radius: 20px;
+    width: 100%;
+    // max-height: 600px;
+    overflow: hidden;
+    position: relative;
+}
+
+.mainIonContent_div8 {
+    background: white !important;
+    padding: 20px 20px 20px 20px;
+    border-radius: 20px;
+    width: 100%;
+    // max-height: 600px;
+    overflow: hidden;
+    position: relative;
+}
+
+.mainIonContent_div9 {
+    background: white !important;
+    padding: 20px 20px 20px 20px;
+    border-radius: 20px;
+    width: 100%;
+    // max-height: 600px;
+    overflow: hidden;
+    position: relative;
+}
+
+.mainIonContent_div10 {
+    background: white !important;
+    padding: 20px 20px 20px 20px;
+    border-radius: 20px;
+    width: 100%;
+    // max-height: 600px;
+    overflow: hidden;
+    position: relative;
+}
+
+.mainIonContent_div11 {
+    background: white !important;
+    padding: 20px 20px 20px 20px;
+    border-radius: 20px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.ngx-dropdown-container[_ngcontent-ng-c2907767817] .ngx-dropdown-button[_ngcontent-ng-c2907767817] {
+    display: inline-block;
+    margin-bottom: 0;
+    font-weight: 400;
+    line-height: 1.42857143;
+    vertical-align: middle;
+    touch-action: manipulation;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    border: none !important;
+    border-radius: 4px;
+    color: #333;
+    background-color: #fff;
+    white-space: nowrap;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.ngx-dropdown-container[_ngcontent-ng-c2907767817] .ngx-dropdown-button[_ngcontent-ng-c2907767817] {
+    width: 100%;
+    min-height: 30px;
+    padding: 0px 10px !important;
+    background-color: #fff;
+}
+
+.ngx-dropdown-container[_ngcontent-ng-c2907767817] .ngx-dropdown-button[_ngcontent-ng-c2907767817] .display-text[_ngcontent-ng-c2907767817] {
+    display: inline-block;
+    width: calc(100% - 20px);
+    font-size: 18px;
+    font-weight: 400;
+    color: #4B4B4B;
+}
+
+.ngx-dropdown-container[_ngcontent-ng-c2907767817] .ngx-dropdown-list-container[_ngcontent-ng-c2907767817] .search-container[_ngcontent-ng-c2907767817] input[_ngcontent-ng-c2907767817] {
+    color: black !important;
+}
+
+.radio-group-wrapper {
+    display: flex !important;
+    gap: 20px !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+}
+
+.iti {
+    position: relative;
+    display: inline-block;
+    width: 100% !important;
+}
+
+/* Importing Bootstrap SCSS file. */
+@import "./node_modules/bootstrap/scss/bootstrap";
+
+/* Importing Datepicker SCSS file. */
+@import "node_modules/ngx-bootstrap/datepicker/bs-datepicker";
+
+.iti.separate-dial-code[_ngcontent-ng-c4036060811] input[_ngcontent-ng-c4036060811],
+.iti.separate-dial-code.iti--allow-dropdown.iti-sdc-2[_ngcontent-ng-c4036060811] input[_ngcontent-ng-c4036060811],
+.iti.separate-dial-code.iti--allow-dropdown.iti-sdc-3[_ngcontent-ng-c4036060811] input[_ngcontent-ng-c4036060811],
+.iti.separate-dial-code.iti--allow-dropdown.iti-sdc-4[_ngcontent-ng-c4036060811] input[_ngcontent-ng-c4036060811] {
+    width: 100% !important;
+    border: none !important;
+    min-height: 38px !important;
+    background: #A5A1A163 !important;
+    border-radius: 8px;
+}
+
+.dropdown-menu.show[_ngcontent-ng-c4036060811] {
+    display: block;
+    max-height: 300px !important;
+    overflow: scroll !important;
+}
+
+.item-native {
+    border-radius: var(--border-radius);
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: var(--padding-top);
+    padding-bottom: var(--padding-bottom);
+    font-family: inherit;
+    font-size: inherit;
+    font-style: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    text-decoration: inherit;
+    text-indent: inherit;
+    text-overflow: inherit;
+    text-transform: inherit;
+    text-align: inherit;
+    white-space: inherit;
+    color: black !important;
+    padding-right: var(--padding-end);
+    padding-left: calc(var(--padding-start) + var(--ion-safe-area-left, 0px));
+    display: -ms-flexbox;
+    display: flex;
+    position: relative;
+    -ms-flex-align: inherit;
+    align-items: inherit;
+    -ms-flex-pack: inherit;
+    justify-content: inherit;
+    width: 100%;
+    min-height: var(--min-height);
+    -webkit-transition: var(--transition);
+    transition: var(--transition);
+    border-width: var(--border-width);
+    border-style: var(--border-style);
+    border-color: var(--border-color);
+    outline: none;
+    background: white !important;
+    overflow: inherit;
+    z-index: 1;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+
+    &::part(native) {
+        --background: white !important;
+    }
+}
+
+.item-inner {
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: var(--inner-padding-top);
+    padding-bottom: var(--inner-padding-bottom);
+    padding-right: calc(var(--ion-safe-area-right, 0px) + var(--inner-padding-end));
+    padding-left: var(--inner-padding-start);
+    display: -ms-flexbox;
+    display: flex;
+    position: relative;
+    -ms-flex: 1;
+    flex: 1;
+    -ms-flex-direction: inherit;
+    flex-direction: inherit;
+    -ms-flex-align: inherit;
+    align-items: inherit;
+    -ms-flex-item-align: stretch;
+    align-self: stretch;
+    min-height: inherit;
+    border-width: var(--inner-border-width);
+    border-style: none !important;
+    border-color: #5962ED !important;
+    -webkit-box-shadow: var(--inner-box-shadow);
+    box-shadow: var(--inner-box-shadow);
+    overflow: inherit;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.alert-wrapper.sc-ion-alert-md {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    width: var(--width);
+    min-width: var(--min-width);
+    max-width: var(--max-width);
+    height: var(--height);
+    min-height: var(--min-height);
+    max-height: var(--max-height);
+    background: white !important;
+    contain: content;
+    opacity: 0;
+    z-index: 10;
+}
+
+.alert-title.sc-ion-alert-md {
+    color: black !important;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.alert-checkbox-label.sc-ion-alert-md {
+    -webkit-padding-start: 53px;
+    padding-inline-start: 53px;
+    -webkit-padding-end: 26px;
+    padding-inline-end: 26px;
+    padding-top: 13px;
+    padding-bottom: 13px;
+    -ms-flex: 1;
+    flex: 1;
+    width: calc(100% - 53px);
+    color: black !important;
+    font-size: 1rem;
+}
+
+.alert-radio-label.sc-ion-alert-md {
+    -webkit-padding-start: 52px;
+    padding-inline-start: 52px;
+    -webkit-padding-end: 26px;
+    padding-inline-end: 26px;
+    padding-top: 13px;
+    padding-bottom: 13px;
+    -ms-flex: 1;
+    flex: 1;
+    color: black !important;
+    font-size: 1rem;
+}
+
+ion-radio {
+    &::part(label) {
+        white-space: break-spaces !important;
+    }
+}

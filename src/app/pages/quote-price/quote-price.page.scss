@@ -1,0 +1,481 @@
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+ion-toolbar {
+    --background: #5962ED;
+    height: 65px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+    color: white;
+    padding-top: 0px !important;
+}
+
+.mainHeader {
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.welcome_text {
+    font-weight: 500;
+    font-size: 22px;
+    color: white;
+    margin: 0px;
+}
+
+.mainBackground {
+    --background: white;
+    --padding-top: 0px !important;
+    height: 100%;
+    width: 100%;
+}
+
+.propertyType_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.propertyType_text {
+    font-weight: 500;
+    font-size: 20px;
+    color: black;
+    margin: 0px;
+}
+
+.filter_icon {
+    color: black;
+    font-size: 25px;
+    text-align: end;
+}
+
+.mainCard_div {
+    display: flex !important;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px 0px 0px 0px;
+    flex-direction: column;
+}
+
+.card {
+    background: white;
+    // --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    // --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+    // box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+    border: 1px solid #000000B0;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.background_img {
+    height: 127px;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 10px 0px 0px 0px;
+}
+
+.name_text {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 10px 0px;
+}
+
+.villa_text {
+    font-size: 12px;
+    font-weight: 400;
+    color: #000000CC;
+    margin: 0px;
+}
+
+.price_text {
+    font-size: 15px;
+    font-weight: 600;
+    color: black;
+    margin: 10px 0px 0px 0px;
+}
+
+.border_div {
+    border-top: 2px solid black;
+}
+
+.amenities_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.villa_text1 {
+    font-size: 10px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+}
+
+.close_icon {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    font-size: 20px;
+    color: black;
+    z-index: 9999 !important;
+}
+
+.month_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    margin: 0px 0px 10px 0px;
+}
+
+.quoteYourPrice_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+}
+
+.email_input {
+    width: 100%;
+    background: white !important;
+    height: 40px;
+    border: 2px solid #E0E2EB;
+    border-radius: 20px;
+    padding: 0px 10px 0px 15px !important;
+    color: #393C47;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 5px 0px 0px 0px;
+}
+
+.submit_btn {
+    --background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    width: 120px;
+    height: 46px;
+    --border-radius: 32px;
+    color: #F4F5F7;
+    font-weight: 400;
+    font-size: 16px;
+    text-align: center;
+    margin: 20px 0px 20px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.accept_btn {
+    --background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    width: 110px;
+    height: 46px;
+    --border-radius: 32px;
+    color: #F4F5F7;
+    font-weight: 400;
+    font-size: 16px;
+    text-align: center;
+    margin: 20px 0px 20px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.counterOffer_btn {
+    --background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    width: 160px;
+    height: 46px;
+    --border-radius: 32px;
+    color: #F4F5F7;
+    font-weight: 400;
+    font-size: 16px;
+    text-align: center;
+    margin: 20px 0px 20px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.card1 {
+    background: white;
+    // --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    // --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+    // box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+    border: 1px solid #000000AB;
+    border-radius: 20px;
+    padding: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.tanantAmount_text {
+    font-size: 15px;
+    font-weight: 500;
+    color: black;
+    margin: 0px 0px 5px 0px;
+}
+
+.tanantAmount_text1 {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.tanantAmount_div {
+    width: 100%;
+    margin: 0px 0px 10px 0px;
+}
+
+.save_btn {
+    --background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    width: 130px;
+    height: 40px;
+    --border-radius: 32px;
+    color: #F4F5F7;
+    font-weight: 600;
+    font-size: 16px;
+    text-align: center;
+    margin: 0px 0px 0px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.add_btn {
+    --background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    width: 115px;
+    height: 40px;
+    --border-radius: 32px;
+    color: #F4F5F7;
+    font-weight: 600;
+    font-size: 16px;
+    text-align: center;
+    margin: 0px 0px 0px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.card2 {
+    background: transparent;
+    width: 100%;
+    border-radius: 16px;
+    margin: 0px 0px 0px 0px;
+}
+
+.price_text1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.moveIn_div {
+    width: 100%;
+    margin: 20px 0px 0px 0px;
+}
+
+.moveIn_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.date_input {
+    background: white;
+    width: 100%;
+    color: black;
+    border: 1px solid #000000AB;
+    border-radius: 20px;
+    outline: none;
+    height: 38px;
+    padding: 0px 10px !important;
+    margin: 5px 0px 0px 0px;
+}
+
+.person_div {
+    width: 100%;
+    margin: 20px 0px 0px 0px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.person_icon {
+    font-size: 20px;
+    color: black;
+}
+
+.guests_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.continueBooking_div {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0px 0px 0px;
+    gap: 10px;
+}
+
+.continueBooking_btn {
+    --background: #5962ED;
+    width: 100%;
+    height: 40px;
+    --border-radius: 50px;
+    font-size: 16px;
+    font-weight: 400;
+    color: white;
+    margin: 0px;
+    text-transform: capitalize;
+}
+
+// ------------------------------------//
+
+.backgroundColor_image {
+    width: 55px;
+    height: 53px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.mainAmenitiesAndUtilities_bg {
+    background: #5962ED;
+    width: 100%;
+    height: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 0px 10px;
+}
+
+.mainAmenities_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+}
+
+.amenities_text {
+    font-weight: 400;
+    font-size: 13px;
+    color: white;
+    margin: 0px;
+}
+
+.down_icon {
+    font-size: 13px;
+    color: white;
+}
+
+ion-popover {
+    --width: 140px;
+    --background: white;
+}
+
+.amenities_div1 {
+    padding: 10px;
+    border: 1px solid #0000004D;
+    border-radius: 10px;
+    background: white;
+}
+
+.close_icon1 {
+    width: 15px;
+    height: 15px;
+    color: black;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.amenities_div2 {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.backgroundColor_image1 {
+    width: 84;
+    height: 86;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.backgroundColor_image2 {
+    width: 63px;
+    height: 43px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+}
+
+.backgroundColor_image3 {
+    width: 129px;
+    height: 120px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    opacity: 1;
+}
+
+.backgroundColor_image4 {
+    width: 129px;
+    height: 120px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    opacity: 1;
+}
+
+.ionPopoverContent {
+    &::part(scroll) {
+        --padding-top: 0px !important;
+    }
+}
+
+.mainDateInput_div {
+    width: 100%;
+    background: white;
+    border: 1px solid #000000AB;
+    border-radius: 20px;
+    margin: 5px 0px 0px 0px;
+}
+
+.date_input1 {
+    background: transparent;
+    width: 95%;
+    color: black;
+    // border: 1px solid #000000AB;
+    // border-radius: 20px;
+    outline: none;
+    border: none;
+    height: 38px;
+    padding: 0px 0px 0px 10px !important;
+    margin: 0px 15px 0px 0px;
+}

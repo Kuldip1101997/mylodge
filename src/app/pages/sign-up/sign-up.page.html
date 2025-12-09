@@ -1,0 +1,62 @@
+<ion-content class="mainBackground">
+  <div class="headerBackground">
+    <p class="welcome_text">{{'Sign up' | translate}} 👋</p>
+    <p class="place_text">{{"Let’s find your cozy place to stay" | translate}}</p>
+  </div>
+
+  <div style="padding:20px 20px 20px 20px;">
+    <form class="w_100" #signUpForm="ngForm">
+      <div class="tanantAndOwnerBtn_div">
+        <ion-button class="tanant_btn Lato" [ngClass]="activeButton==='TANANT'?'activeButton':'activeButton1'"
+          (click)="tanantOwnerBtn('TANANT')">{{'Tenant' | translate}}</ion-button>
+        <ion-button class="owner_btn" [ngClass]="activeButton==='OWNER'?'activeButton':'activeButton1'"
+          (click)="tanantOwnerBtn('OWNER')">{{'Owner' | translate}}</ion-button>
+      </div>
+      <div class="name_div">
+        <p class="email_text">{{'Name' | translate}}</p>
+        <ion-input class="email_input" type="text" [placeholder]="'Enter Name' | translate" name="name"
+          [(ngModel)]="signUpModel.name" #name="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && name?.errors?.['required']">{{'Name is required' | translate}}.</p>
+      </div>
+      <div class="name_div">
+        <p class="email_text">{{'Email' | translate}}</p>
+        <ion-input class="email_input" type="email" [placeholder]="'Enter Email' | translate"
+          pattern="^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" name="name" [(ngModel)]="signUpModel.email"
+          #email="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && email?.errors?.['required']">{{'Email is required' | translate}}.</p>
+        <p class="validField" *ngIf="submitted && email?.errors?.['pattern']">{{'Invalid your email' | translate}}</p>
+      </div>
+      <div class="name_div">
+        <p class="email_text">{{'Password' | translate}}</p>
+        <ion-input class="email_input" type="password" [placeholder]="'Enter Password' | translate" name="password"
+          [(ngModel)]="signUpModel.password" #password="ngModel" required></ion-input>
+        <p class="validField" *ngIf="submitted && password?.errors?.['required']">{{'Password is required' |
+          translate}}.</p>
+      </div>
+
+      <ion-grid class="w_100 pad_0" style="margin-top: 15px">
+        <ion-row>
+          <ion-col size="12" class="pad_0" style="display: flex">
+            <input class="checkBox" name="checkbox" type="checkbox" [(ngModel)]="signUpModel.checkbox"
+              #checkbox="ngModel" />
+
+            <p class="termsOfService mar_0 Lato">
+              {{'I want to receive updates about offers, news, city launches, and exclusive deals' | translate}}</p>
+          </ion-col>
+        </ion-row>
+        <!-- <p class="validField" *ngIf="submitted && checkbox?.errors?.['required']">
+          Terms and condition is required.
+        </p> -->
+      </ion-grid>
+
+      <ion-button class="signIn_btn" (click)="signUp(signUpForm)">{{'Create Account' | translate}}</ion-button>
+      <p class="account_text Lato">{{'Already have an account' | translate}}?<span class="signUp_text Lato"
+          (click)="signIn()">{{'Sign In' | translate}}</span></p>
+
+      <p class="creatingAccountAgree_text Lato">{{'By creating an account you agree to our' | translate}} <span
+          class="terms_text" (click)="termsAndConditionsPage()">{{'Terms of Service' | translate}}</span> {{'and' |
+        translate}} <span class="terms_text" (click)="privacyPolicyPage()">{{'Privacy Policy' | translate}}</span>
+      </p>
+    </form>
+  </div>
+</ion-content>

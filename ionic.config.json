@@ -1,0 +1,7 @@
+{
+  "name": "mylodge",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

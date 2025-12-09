@@ -1,0 +1,123 @@
+<ion-header>
+  <div class="headerBackground_div">
+    <div class="userName_div">
+      <p class="welcome_text">{{'Hello' | translate}}, {{userDetail?.username}} 👋</p>
+      <p class="place_text">{{"Let’s find your cozy place to stay" | translate}}</p>
+    </div>
+  </div>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <div class="propertyType_div">
+      <p class="propertyType_text">{{'Property List' | translate}}</p>
+      <div class="right">
+        <ion-button class="add_btn" (click)="propertyDetailsOwner()">{{'Add' | translate}}</ion-button>
+        <!-- <ion-icon class="filter_icon" name="add-circle-outline" (click)="propertyDetailsOwner()"></ion-icon> -->
+      </div>
+    </div>
+
+    <div class="mainCard_div">
+      <div class="card" [ngStyle]="{'width': width+'px'}" *ngFor="let item of propertyData">
+
+        <img class="backgroundColor_image" src="../../../assets/images/image-3.png" />
+
+        <ion-grid class="pad_0 w_100">
+          <ion-row>
+            <ion-col size="5" class="pad_0" (click)="productDetailsPage(item)">
+              <div class="w_100">
+                <img class="background_img" [src]="item?.image[0]"
+                  onerror="this.src='../../../../assets/images/backgroundImg-1.png'" />
+              </div>
+            </ion-col>
+            <ion-col size="7" class="pad_0">
+              <div style="padding:10px 10px;">
+                <p class="name_text">{{item?.ownername}}</p>
+                <p class="villa_text">{{item?.propertytype}}</p>
+                <p class="price_text">{{currency | translate}}{{item?.price}}/{{'Month' |
+                  translate}}</p>
+
+                <div class="mainIcon_div">
+                  <div class="edit_div" (click)="editProperty(item?.slug)">
+                    <ion-icon class="edit_icon" name="create-outline"></ion-icon>
+                  </div>
+                  <div class="edit_div" (click)="deleteProperty(item?._id)">
+                    <ion-icon class="edit_icon" name="trash-outline"></ion-icon>
+                  </div>
+                </div>
+              </div>
+              <div class="mainAmenitiesAndUtilities_bg">
+                <div class="mainAmenities_div" (click)="amenitiesPopoverOpen($event,item)">
+                  <p class="amenities_text">{{'Amenities' | translate}}</p>
+                  <ion-icon class="down_icon" name="chevron-down-outline"></ion-icon>
+                </div>
+                <div class="mainAmenities_div" (click)="utilitiesPopoverOpen($event,item)">
+                  <p class="amenities_text">{{'Utilities' | translate}}</p>
+                  <ion-icon class="down_icon" name="chevron-down-outline"></ion-icon>
+                </div>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </div>
+
+    <div class="noProducts_div" *ngIf="propertyData.length === 0">
+      <p class="noProducts_text">{{'No Property' | translate}}</p>
+    </div>
+
+    <ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false" mode="ios" alignment="bottom">
+      <ng-template>
+        <ion-content class="ioncontent ionPopoverContent">
+          <div class="amenities_div1">
+            <ion-icon class="close_icon" name="close" (click)="isOpen = false"></ion-icon>
+            <div class="amenities_div" *ngFor="let items of amenitiesData?.amenities">
+              <img style="width: 20px; height: 20px;" [src]="'../../../assets/icons'+items.icon" />
+              <p class="villa_text1">{{items?.name | translate}}</p>
+            </div>
+          </div>
+        </ion-content>
+      </ng-template>
+    </ion-popover>
+
+    <ion-popover #popovers [isOpen]="isUtilitiesOpen" (didDismiss)="isUtilitiesOpen = false" mode="ios"
+      alignment="bottom">
+      <ng-template>
+        <ion-content class="ioncontent ionPopoverContent">
+          <div class="amenities_div1">
+            <ion-icon class="close_icon" name="close" (click)="isUtilitiesOpen = false"></ion-icon>
+            <div class="amenities_div" *ngFor="let items of utilitiesData?.utilities">
+              <ul class="mar_0" style="padding-left:16px;">
+                <li class="villa_text1">{{items?.name | translate}}</li>
+              </ul>
+            </div>
+          </div>
+        </ion-content>
+      </ng-template>
+    </ion-popover>
+  </div>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+  <ion-modal [isOpen]="deletePropertyOpen" (didDismiss)="deletePropertyClose()" cssClass="calendar">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center" style="background: transparent;">
+          <div class="mainIonContent_div5">
+            <img class="backgroundColor_image1" src="../../../assets/images/image-12.png" />
+
+            <img class="backgroundColor_image2" src="../../../assets/images/image-11.png" />
+
+            <p class="successfully_text">{{'Are you sure want to delete this property' | translate}} ?</p>
+            <div class="center" style="gap: 20px; margin-top: 20px;">
+              <ion-button class="yes_btn1" (click)="getBySlugAndDelete()">{{'Yes' | translate}}</ion-button>
+              <ion-button class="login_btn" (click)="deletePropertyClose()">{{'Cancel' | translate}}</ion-button>
+            </div>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

@@ -1,0 +1,108 @@
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+ion-toolbar {
+    --background: #5962ED;
+    height: 65px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+    color: white;
+    padding-top: 0px !important;
+}
+
+.mainHeader {
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.welcome_text {
+    font-weight: 500;
+    font-size: 22px;
+    color: white;
+    margin: 0px;
+}
+
+.mainBackground {
+    --background: white;
+    height: 100%;
+    width: 100%;
+    --padding-top: 0px !important;
+}
+
+.mainCard {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}
+
+.card {
+    width: 100%;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid #000000AB;
+    padding: 20px;
+}
+
+.wallet_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.createdDate_text {
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+}
+
+.status_pending {
+    font-size: 16px;
+    font-weight: 600;
+    color: #DDC131;
+    margin: 5px 0px 5px 0px;
+}
+
+.status_completed {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0E850D;
+    margin: 5px 0px 5px 0px;
+}
+
+.note_text {
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.noProducts_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    padding: 0px 20px;
+}
+
+.noProducts_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    margin: 0px;
+}

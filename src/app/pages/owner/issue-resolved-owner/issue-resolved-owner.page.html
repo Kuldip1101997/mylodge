@@ -1,0 +1,146 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text">{{'Issue Resolved' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <div class="propertyType_div">
+      <p class="propertyType_text">{{'Report List' | translate}}</p>
+    </div>
+
+    <!-- <div class="mainCard_div" *ngIf="reportByBookIdData?.length >0">
+      <div class="card1" [ngStyle]="{'width': width+'px'}" *ngFor="let item of reportByBookIdData">
+        <div style="padding: 10px 10px 10px 10px;">
+          <ion-grid class="pad_0">
+            <ion-row>
+              <ion-col size="6" style="padding: 0px 10px 0px 0px;">
+                <div class="w_100">
+                  <p class="tanantAmount_text">{{'Title' | translate}}</p>
+                  <p class="tanantAmount_text1">{{item?.amenitiesText | translate}}</p>
+                </div>
+              </ion-col>
+              <ion-col size="6" style="padding: 0px 0px 0px 10px;">
+                <div class="w_100">
+                  <p class="tanantAmount_text">{{'Status' | translate}}</p>
+                  <p *ngIf="item?.status==='Completed'" class="status_completed">{{item?.status}}</p>
+                  <p *ngIf="item?.status==='Pending'" class="status_pending">{{item?.status}}</p>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <div class="image_div">
+            <p class="image_text">{{'image' | translate}}</p>
+            <ion-grid class="pad_0">
+              <ion-row>
+                <ion-col size="3" *ngFor="let img of item?.image">
+                  <img class="image" [src]="img" />
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </div>
+
+          <div class="center" *ngIf="item?.status==='Pending'">
+            <ion-button class="submitIssue_btn" (click)="issueResolvedOpen()">{{'Issue resolved' |
+              translate}}</ion-button>
+          </div>
+        </div>
+
+        <div class="border_div">
+          <ion-accordion-group class="w_100">
+            <ion-accordion value="first" style="background: white !important;">
+              <ion-item slot="header" color="light">
+                <ion-label>{{'Description' | translate}}</ion-label>
+              </ion-item>
+
+              <div class="tanantAmount_div" slot="content">
+                <p class="name_text">{{item?.messageIssue}}</p>
+              </div>
+            </ion-accordion>
+          </ion-accordion-group>
+        </div>
+
+
+      </div>
+    </div> -->
+
+    <div class="mainCard_div" *ngIf="reportByBookIdData?.length >0">
+      <div class="card1" [ngStyle]="{'width': width+'px'}" *ngFor="let item of reportByBookIdData">
+        <img class="backgroundColor_image" src="../../../assets/images/image-12.png" />
+
+        <!-- <div style="padding: 10px 10px 10px 10px;"> -->
+
+        <ion-grid class="pad_0">
+          <ion-row>
+            <ion-col size="6" style="padding: 0px 10px 0px 0px;">
+              <div class="w_100">
+                <p class="tanantAmount_text">{{'Title' | translate}}</p>
+                <p class="tanantAmount_text1">{{item?.amenitiesText | translate}}</p>
+              </div>
+            </ion-col>
+            <ion-col size="6" style="padding: 0px 0px 0px 10px;">
+              <div class="w_100">
+                <p class="tanantAmount_text">{{'Status' | translate}}</p>
+                <p *ngIf="item?.status==='Completed'" class="status_completed">{{item?.status}}</p>
+                <p *ngIf="item?.status==='Pending'" class="status_pending">{{item?.status}}</p>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <div class="image_div">
+          <p class="image_text">{{'image' | translate}}</p>
+          <ion-grid class="pad_0">
+            <ion-row>
+              <ion-col size="3" *ngFor="let img of item?.image">
+                <img class="image" [src]="img" />
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+
+        <div class="description_div">
+          <p class="tanantAmount_text">{{'Description' | translate}}</p>
+          <p class="name_text">{{item?.messageIssue}}</p>
+        </div>
+
+        <div class="center" *ngIf="item?.status==='Pending'">
+          <ion-button class="submitIssue_btn" (click)="issueResolvedOpen(item?._id)">{{'Issue resolved' |
+            translate}}</ion-button>
+        </div>
+
+        <!-- </div> -->
+
+        <!-- <div class="border_div">
+          <ion-accordion-group class="w_100">
+            <ion-accordion value="first" style="background: white !important;">
+              <ion-item slot="header" color="light">
+                <ion-label>{{'Description' | translate}}</ion-label>
+              </ion-item>
+
+              <div class="tanantAmount_div" slot="content">
+                <p class="name_text">{{item?.messageIssue}}</p>
+              </div>
+            </ion-accordion>
+          </ion-accordion-group>
+        </div> -->
+
+
+      </div>
+    </div>
+
+    <div class="noProducts_div" *ngIf="reportByBookIdData?.length === 0">
+      <p class="noProducts_text">{{'No Report' | translate}}</p>
+    </div>
+  </div>
+
+  <ion-alert isOpen={{openalert}} class="custom-alert" [header]="'Do you want to proceed with this action?' | translate"
+    [buttons]="alertButtons" (didDismiss)="openalert=false" mode="ios"></ion-alert>
+</ion-content>

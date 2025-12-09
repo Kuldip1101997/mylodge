@@ -1,0 +1,201 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text">{{'Report' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <div class="propertyType_div">
+      <p class="propertyType_text">{{'Report List' | translate}}</p>
+      <div class="right w_100">
+        <ion-button class="clearAll_btn" (click)="reportIssuesOpen=true">{{'Add Report' | translate}}</ion-button>
+      </div>
+    </div>
+
+    <!-- <div class="mainCard_div" *ngIf="reportByBookIdData?.length >0">
+      <div class="card1" [ngStyle]="{'width': width+'px'}" *ngFor="let item of reportByBookIdData">
+        <div style="padding: 10px 10px 5px 10px;">
+          <ion-grid class="pad_0">
+            <ion-row>
+              <ion-col size="6" style="padding: 0px 10px 0px 0px;">
+                <div class="w_100">
+                  <p class="tanantAmount_text">{{'Title' | translate}}</p>
+                  <p class="tanantAmount_text1">{{item?.amenitiesText}}</p>
+                </div>
+              </ion-col>
+              <ion-col size="6" style="padding: 0px 0px 0px 10px;">
+                <div class="w_100">
+                  <p class="tanantAmount_text">{{'Status' | translate}}</p>
+                  <p *ngIf="item?.status==='Completed'" class="status_completed">{{item?.status}}</p>
+                  <p *ngIf="item?.status==='Pending'" class="status_pending">{{item?.status}}</p>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <div class="image_div">
+            <p class="image_text">{{'image' | translate}}</p>
+            <ion-grid class="pad_0">
+              <ion-row>
+                <ion-col size="3" *ngFor="let img of item?.image">
+                  <img class="image" [src]="img" />
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </div>
+        </div>
+
+        <div class="border_div">
+          <ion-accordion-group class="w_100">
+            <ion-accordion value="first" style="background: white !important;">
+              <ion-item slot="header" color="light">
+                <ion-label>{{'Description' | translate}}</ion-label>
+              </ion-item>
+
+              <div class="tanantAmount_div" slot="content">
+                <p class="name_text">{{item?.messageIssue}}</p>
+              </div>
+            </ion-accordion>
+          </ion-accordion-group>
+        </div>
+
+
+      </div>
+    </div> -->
+
+    <div class="mainCard_div" *ngIf="reportByBookIdData?.length >0">
+      <div class="card1" [ngStyle]="{'width': width+'px'}" *ngFor="let item of reportByBookIdData">
+        <img class="backgroundColor_image2" src="../../../assets/images/image-12.png" />
+
+        <!-- <div style="padding: 10px 10px 5px 10px;"> -->
+        <ion-grid class="pad_0">
+          <ion-row>
+            <ion-col size="6" style="padding: 0px 10px 0px 0px;">
+              <div class="w_100">
+                <p class="tanantAmount_text">{{'Title' | translate}}</p>
+                <p class="tanantAmount_text1">{{item?.amenitiesText}}</p>
+              </div>
+            </ion-col>
+            <ion-col size="6" style="padding: 0px 0px 0px 10px;">
+              <div class="w_100">
+                <p class="tanantAmount_text">{{'Status' | translate}}</p>
+                <p *ngIf="item?.status==='Completed'" class="status_completed">{{item?.status}}</p>
+                <p *ngIf="item?.status==='Pending'" class="status_pending">{{item?.status}}</p>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <div class="image_div">
+          <p class="image_text">{{'image' | translate}}</p>
+          <ion-grid class="pad_0">
+            <ion-row>
+              <ion-col size="3" *ngFor="let img of item?.image">
+                <img class="image" [src]="img" />
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+        <div class="description_div">
+          <p class="tanantAmount_text">{{'Description' | translate}}</p>
+          <p class="name_text">{{item?.messageIssue}}</p>
+        </div>
+        <!-- </div> -->
+
+        <!-- <div class="border_div">
+          <ion-accordion-group class="w_100">
+            <ion-accordion value="first" style="background: white !important;">
+              <ion-item slot="header" color="light">
+                <ion-label>{{'Description' | translate}}</ion-label>
+              </ion-item>
+
+              <div class="tanantAmount_div" slot="content">
+                <p class="name_text">{{item?.messageIssue}}</p>
+              </div>
+            </ion-accordion>
+          </ion-accordion-group>
+        </div> -->
+
+
+      </div>
+    </div>
+
+    <div class="noProducts_div" *ngIf="reportByBookIdData?.length === 0">
+      <p class="noProducts_text">{{'No Report' | translate}}</p>
+    </div>
+  </div>
+
+  <ion-modal [isOpen]="reportIssuesOpen" (didDismiss)="reportIssuesClose()" cssClass="calendar">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center" style="background: transparent;">
+          <div class="mainIonContent_div11">
+            <img class="backgroundColor_image" src="../../../assets/images/image-13.png" />
+
+            <img class="backgroundColor_image1" src="../../../assets/images/image-14.png" />
+
+            <!-- <div class="w_100  flex_col" style="position: relative;"> -->
+            <ion-icon class="close_icon" name="close" (click)="reportIssuesClose()"></ion-icon>
+
+            <form class="w_100" #reportIssuesForm="ngForm">
+              <p class="maintenance_text">{{'Maintenance' | translate}} ?</p>
+
+              <div class="w_100">
+                <p class="repairItem_text">{{'Repair Item' | translate}}?</p>
+                <ion-select class="ionSelectOption" [label]="'Select Item' | translate"
+                  [cancelText]="'CANCEL' | translate" [okText]="'OK' | translate" name="repairItem"
+                  [(ngModel)]="reportIssuesModel.repairItem" [value]="reportIssuesModel.repairItem">
+                  <ion-select-option *ngFor="let item of maintenenceList" [value]="item.name">{{item.name |
+                    translate}}</ion-select-option>
+                </ion-select>
+              </div>
+
+              <div class="w_100">
+                <p class="describeIssue_text">{{'Describe Issue' | translate}}</p>
+                <textarea class="message_text" [placeholder]="'Description' | translate" rows="5" name="description"
+                  [(ngModel)]="reportIssuesModel.description" #description="ngModel" required></textarea>
+                <p class="validField" *ngIf="submitted && description?.errors?.['required']">
+                  {{'Description is required' | translate}}.</p>
+              </div>
+
+              <div class="w_100">
+                <p class="uploadImage_text1">{{'Upload Image' | translate}}</p>
+                <ion-grid class="pad_0">
+                  <ion-row>
+                    <ion-col size="6" class="center openImg_div" style=" position:relative;"
+                      *ngFor="let item of reportIssuesModel.image">
+                      <ion-icon name="close-circle" class="closeCircle_icon" (click)="removeImage(item)"></ion-icon>
+                      <img class="profile_img1" [src]="item.imageUrl" />
+                    </ion-col>
+                    <ion-col size="6" class="openImg_div">
+                      <div class="center flex_col">
+                        <div class="editIcon_div1" (click)="takePicture()">
+                          <ion-icon class="editIcon" name="add-outline"></ion-icon>
+                        </div>
+                        <p class="uploadImage_text">{{'Maximum file size less than: 5MB' | translate}}</p>
+                      </div>
+                    </ion-col>
+                  </ion-row>
+                </ion-grid>
+              </div>
+
+              <div class="button_div">
+                <ion-button class="cancel_btn" (click)="reportIssuesClose()">{{'Cancel' | translate}}</ion-button>
+                <ion-button class="submitIssue_btn" (click)="submitIssue(reportIssuesForm)">
+                  {{'Submit Issue' | translate}}</ion-button>
+              </div>
+            </form>
+
+            <!-- </div> -->
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

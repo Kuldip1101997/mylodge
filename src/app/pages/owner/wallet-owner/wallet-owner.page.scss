@@ -1,0 +1,240 @@
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+ion-toolbar {
+    --background: #5962ED;
+    height: 65px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+    color: white;
+    padding-top: 0px !important;
+}
+
+.mainHeader {
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.welcome_text {
+    font-weight: 500;
+    font-size: 22px;
+    color: white;
+    margin: 0px;
+}
+
+.mainBackground {
+    --background: white;
+    height: 100%;
+    width: 100%;
+    --padding-top: 0px !important;
+}
+
+.mainCard {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}
+
+.card {
+    width: 100%;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid #000000AB;
+    // padding: 20px;
+    padding: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.wallet_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.wallet_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+}
+
+.save_btn {
+    --background: #5B64ED !important;
+    width: 100%;
+    height: 30px;
+    --border-radius: 20px;
+    color: white;
+    font-weight: 400;
+    font-size: 15px;
+    text-align: center;
+    margin: 20px 0px 0px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.close_icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 20px;
+    color: black;
+    z-index: 9999 !important;
+}
+
+.request_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px 0px 5px 0px;
+}
+
+.username_input {
+    width: 100%;
+    padding: 0px 10px 0px 15px !important;
+    height: 40px;
+    border-radius: 20px;
+    background: white !important;
+    border: 1px solid #000000AB;
+    color: #00000066;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0px 0px 0px 0px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.message_text {
+    width: 100%;
+    padding: 10px 10px 10px 10px !important;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid #000000AB;
+    outline: none;
+    color: #00000066;
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0px 0px 0px 0px;
+}
+
+.save_btn1 {
+    --background: #5B64ED !important;
+    width: 100%;
+    height: 40px;
+    --border-radius: 20px;
+    color: white;
+    font-weight: 400;
+    font-size: 15px;
+    text-align: center;
+    margin: 15px 0px 0px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.transanctionHistory_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 20px 0px;
+}
+
+.createdDate_text {
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+}
+
+.amount_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+}
+
+.add_icon {
+    width: 20px;
+    height: 20px;
+    color: green;
+}
+
+.amount_text {
+    font-size: 16px;
+    font-weight: 600;
+    color: green;
+    margin: 0px;
+}
+
+.remove_icon {
+    width: 20px;
+    height: 20px;
+    color: red;
+}
+
+.amount_text1 {
+    font-size: 16px;
+    font-weight: 600;
+    color: red;
+    margin: 0px;
+}
+
+.notification_text {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 10px 0px 0px 0px;
+}
+
+// -----------------------------//
+
+.backgroundColor_image {
+    width: 84px;
+    height: 86px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    opacity: 0.4;
+}
+
+.backgroundColor_image1 {
+    width: 84px;
+    height: 86px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    opacity: 0.4;
+}
+
+.backgroundColor_image2 {
+    width: 84px;
+    height: 86px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    opacity: 1;
+}
+
+.backgroundColor_image3 {
+    width: 84px;
+    height: 86px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    opacity: 1;
+}

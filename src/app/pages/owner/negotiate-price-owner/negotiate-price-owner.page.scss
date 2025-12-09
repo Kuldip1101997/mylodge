@@ -1,0 +1,240 @@
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+ion-toolbar {
+    --background: #5962ED;
+    height: 65px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+    color: white;
+    padding-top: 0px !important;
+}
+
+.mainHeader {
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.welcome_text {
+    font-weight: 600;
+    font-size: 20px;
+    color: white;
+    margin: 0px;
+}
+
+.mainBackground {
+    --background: white;
+    --padding-top: 0px !important;
+    height: 100%;
+    width: 100%;
+}
+
+.mainCard_div {
+    display: flex !important;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 0px 0px 0px 0px;
+    flex-direction: column;
+}
+
+.carouselImg_div {
+    width: 100%;
+    padding: 20px 20px 0px 20px;
+}
+
+.swiperSlide_img {
+    width: 100% !important;
+    height: 184px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.card {
+    background: white;
+    width: 100%;
+    border: 1px solid #000000B0;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 0px 0px 0px 0px;
+    overflow: hidden;
+    position: relative;
+}
+
+.name_text {
+    font-size: 15px;
+    font-weight: 500;
+    color: black;
+    margin: 0px;
+}
+
+.username_text {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 5px 0px 0px 0px;
+}
+
+.phone_div {
+    width: 100%;
+    margin: 10px 0px 0px 0px;
+}
+
+.action_div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0px 0px 0px;
+}
+
+.save_btn {
+    --background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    width: 130px;
+    height: 40px;
+    --border-radius: 32px;
+    color: #F4F5F7;
+    font-weight: 600;
+    font-size: 16px;
+    text-align: center;
+    margin: 0px 0px 0px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.close_icon {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    font-size: 25px;
+    color: black;
+    z-index: 9999 !important;
+}
+
+.price_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    margin: 0px 0px 20px 0px;
+}
+
+.moveIn_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 0px;
+}
+
+.moveOut_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 5px 0px 0px 0px;
+}
+
+.tenantCounterOffer_text {
+    font-size: 18px;
+    font-weight: 600;
+    color: black;
+    margin: 20px 0px 10px 0px;
+}
+
+.username_input {
+    width: 100%;
+    padding: 0px 10px 0px 15px !important;
+    height: 40px;
+    border-radius: 20px;
+    background: white !important;
+    border: 1px solid #E0E2EB;
+    color: #393C47;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin: 0px 0px 0px 0px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.btn_div {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0px 0px 0px;
+}
+
+.accept_btn {
+    --background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    width: 120px;
+    height: 40px;
+    --border-radius: 32px;
+    color: #F4F5F7;
+    font-weight: 500;
+    font-size: 16px;
+    text-align: center;
+    margin: 0px 0px 0px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.counterOffer_btn {
+    --background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    width: 160px;
+    height: 40px;
+    --border-radius: 32px;
+    color: #F4F5F7;
+    font-weight: 500;
+    font-size: 16px;
+    text-align: center;
+    margin: 0px 0px 0px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.noProducts_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 359px;
+    padding: 0px 20px;
+}
+
+.noProducts_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    margin: 0px;
+}
+
+// -------------------------------//
+
+.backgroundColor_image1 {
+    width: 84;
+    height: 86;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.backgroundColor_image2 {
+    width: 63px;
+    height: 43px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+}

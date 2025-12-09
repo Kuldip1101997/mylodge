@@ -1,0 +1,96 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text">{{'Wallet' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;">
+    <div class="mainCard">
+      <div class="card">
+        <div class="wallet_div">
+          <p class="wallet_text">{{'Wallet' | translate}}</p>
+          <p class="wallet_text">{{currency | translate}}{{profileData?.wallet}}</p>
+        </div>
+        <ion-button class="save_btn" (click)="isAlertOpen=true">{{'Withdrawal Request' | translate}}</ion-button>
+        <ion-button class="save_btn" (click)="myRequest()">{{'My Request' | translate}}</ion-button>
+      </div>
+    </div>
+
+    <p class="transanctionHistory_text">{{'Transanction History' | translate}}</p>
+
+    <div class="mainCard">
+      <div class="card" *ngFor="let item of transactionData">
+        <img class="backgroundColor_image" src="../../../assets/images/image-12.png" />
+
+        <img class="backgroundColor_image1" src="../../../assets/images/image-11.png" />
+
+        <div class="wallet_div">
+          <p class="wallet_text">{{moment(item?.createdAt).format("DD-MM-YYYY")}}</p>
+
+          <div class="amount_div" *ngIf="item?.transactionType==='CREDIT'">
+            <ion-icon class="add_icon" name="add-sharp"></ion-icon>
+            <p class="amount_text">{{currency | translate}}{{item?.amount}}</p>
+          </div>
+
+          <div class="amount_div" *ngIf="item?.transactionType==='DEBIT'">
+            <ion-icon class="remove_icon" name="remove-sharp"></ion-icon>
+            <p class="amount_text1">{{currency | translate}}{{item?.amount}}</p>
+          </div>
+        </div>
+        <p class="notification_text">{{item?.notification}}</p>
+      </div>
+    </div>
+  </div>
+
+  <ion-infinite-scroll (ionInfinite)="onIonInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+  <ion-modal [isOpen]="isAlertOpen" (didDismiss)="Close()" cssClass="calendar">
+    <ng-template>
+      <ion-content class="ion-padding content" style="--background: white !important;">
+        <div class="h_100 w_100 center" style="background: transparent;">
+          <div class="mainIonContent_div7">
+            <img class="backgroundColor_image2" src="../../../assets/images/image-12.png" />
+
+            <img class="backgroundColor_image3" src="../../../assets/images/image-11.png" />
+
+            <!-- <div class="w_100  flex_col" style="position: relative;"> -->
+            <ion-icon class="close_icon" name="close" (click)="Close()"></ion-icon>
+
+            <form class="w_100" #withdrawalRequestForm="ngForm">
+              <div class="w_100">
+                <p class="request_text">{{'Request for money' | translate}}</p>
+                <ion-input class="username_input" type="number" [placeholder]="'Request for money' | translate"
+                  name="amount" [(ngModel)]="withdrawalRequestModel.amount" #amount="ngModel" required></ion-input>
+                <p class="validField" *ngIf="submitted && amount?.errors?.['required']">
+                  {{'Request for money is required' | translate}}.
+                </p>
+              </div>
+
+              <div class="w_100" style="margin-top: 20px;">
+                <p class="request_text">{{'Note' | translate}}</p>
+                <textarea class="message_text" rows="5" [placeholder]="'Note' | translate" name="note"
+                  [(ngModel)]="withdrawalRequestModel.note" #note="ngModel" required></textarea>
+                <p class="validField" *ngIf="submitted && note?.errors?.['required']">
+                  {{'Note is required' | translate}}.
+                </p>
+              </div>
+
+              <ion-button class="save_btn1" (click)="createWalletRequest(withdrawalRequestForm)">
+                {{'Submit' | translate}}</ion-button>
+            </form>
+
+            <!-- </div> -->
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

@@ -1,0 +1,167 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text">{{'Bill' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;" *ngIf="paymentIdData.length >0">
+    <div class="mainCard">
+      <div class="card" *ngFor="let item of paymentIdData;">
+
+        <img class="backgroundColor_image" src="../../../assets/images/image-9.png" />
+
+        <div class="mainMonth_div">
+          <div class="w_100">
+            <p class="month_text">{{'Month' | translate}}</p>
+            <p class="month_text1">{{item?.month}}</p>
+
+            <p class="month_text2">{{'Total' | translate}}</p>
+            <p class="total_text">{{currency | translate}}{{chackutilityTotal(item)}}</p>
+          </div>
+          <div class="w_100">
+            <p class="month_text">{{'Due date' | translate}}</p>
+            <p class="month_text1">{{moment(item?.rentduedate).format("DD-MM-YYYY")}}</p>
+            <div style="height: 100%; position: relative;" *ngIf="userDetail?.type==='TANANT'">
+              <div class="pay_div">
+                <ion-button class="continueBooking_btn" (click)="pay(item)" *ngIf="item?.status==='Pending'">
+                  {{'Pay' | translate}}</ion-button>
+                <p class="status_text" *ngIf="item?.status==='Completed'">{{item?.status}}</p>
+                <p class="status_text1" *ngIf="item?.status==='Rejected'">{{item?.status}}</p>
+              </div>
+            </div>
+            <div style="height: 100%; position: relative;" *ngIf="userDetail?.type==='OWNER'">
+              <div class="pay_div">
+                <p class="status_text" *ngIf="item?.status==='Completed'">{{item?.status}}</p>
+                <p class="status_text1" *ngIf="item?.status==='Rejected'">{{item?.status}}</p>
+                <p class="status_text2" *ngIf="item?.status==='Pending'">{{item?.status}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="billInformationBg_div">
+          <p class="billInformation_text">{{'Bill Information' | translate}}</p>
+          <ion-icon class="down_icon" name="chevron-down-outline"
+            (click)="billInformationPopoverOpen($event,item)"></ion-icon>
+        </div>
+
+
+
+        <!-- <div class="billInformationPopupBg_div">
+          <img class="backgroundColor_image1" src="../../../assets/images/image-10.png" />
+          <img class="backgroundColor_image2" src="../../../assets/images/image-11.png" />
+
+          <ion-icon class="close_icon" name="close" (click)="Close()"></ion-icon>
+
+          <div class="billInformation_div">
+            <p class="month_text3">{{'Rent Total' | translate}}</p>
+            <p class="month_text4">{{currency | translate}}{{item?.property?.price}}</p>
+          </div>
+
+          <div *ngIf="item?.lateFee > 0" class="billInformation_div1">
+            <p class="month_text3">{{'Late Fee' | translate}}</p>
+            <p class="month_text4">{{currency | translate}}{{item?.lateFee|| 0}}</p>
+          </div>
+
+          <div class="billInformation_div1" *ngFor="let items of item?.property?.utilities">
+            <p class="month_text3">{{items?.name | translate}}</p>
+            <p class="month_text4">{{currency | translate}}{{items?.fee}}</p>
+          </div>
+
+          <div class="billInformation_div2">
+            <p class="month_text3">{{'Main Total' | translate}}</p>
+            <p class="month_text4">{{currency | translate}}{{item?.mainTotal}}</p>
+          </div>
+
+          <div style="display: flex;gap:10px">
+            <ion-button class="pdfbutton" (click)="englishpdf(item._id)">Download PDF(English)</ion-button>
+            <ion-button class="pdfbutton" (click)="frenchpdf(item._id)">Download PDF(French)</ion-button>
+          </div>
+        </div> -->
+
+        <!-- <div class="border_div">
+          <ion-accordion-group class="w_100">
+            <ion-accordion value="first" style="background: white !important;">
+              <ion-item slot="header" color="light">
+                <ion-label>{{'Bill Information' | translate}}</ion-label>
+              </ion-item>
+              <div style="padding:10px;" slot="content">
+                <div class="billInformation_div">
+                  <p class="month_text3">{{'Rent Total' | translate}}</p>
+                  <p class="month_text4">{{currency | translate}}{{item?.property?.price}}</p>
+                </div>
+                <div *ngIf="item?.lateFee > 0" class="billInformation_div1">
+                  <p class="month_text3">{{'Late Fee' | translate}}</p>
+                  <p class="month_text4">{{currency | translate}}{{item?.lateFee|| 0}}</p>
+                </div>
+                <div class="billInformation_div1" *ngFor="let items of item?.property?.utilities">
+                  <p class="month_text3">{{items?.name | translate}}</p>
+                  <p class="month_text4">{{currency | translate}}{{items?.fee}}</p>
+                </div>
+                <div class="billInformation_div2">
+                  <p class="month_text3">{{'Main Total' | translate}}</p>
+                  <p class="month_text4">{{currency | translate}}{{item?.mainTotal}}</p>
+                </div>
+                <div style="display: flex;gap:10px">
+                  <ion-button class="pdfbutton" (click)="englishpdf(item._id)">Download PDF(English)</ion-button>
+                  <ion-button class="pdfbutton" (click)="frenchpdf(item._id)">Download PDF(French)</ion-button>
+                </div>
+              </div>
+            </ion-accordion>
+          </ion-accordion-group>
+        </div> -->
+
+      </div>
+    </div>
+  </div>
+
+  <div class="noProducts_div" *ngIf="paymentIdData.length === 0">
+    <p class="noProducts_text">{{'No bill' | translate}}</p>
+  </div>
+
+  <ion-popover #popover [isOpen]="billInformationOpen" (didDismiss)="billInformationOpen = false" mode="ios">
+    <ng-template>
+      <ion-content class="ioncontent ionPopoverContent">
+        <div class="billInformationPopupBg_div">
+          <img class="backgroundColor_image1" src="../../../assets/images/image-10.png" />
+          <img class="backgroundColor_image2" src="../../../assets/images/image-11.png" />
+
+          <ion-icon class="close_icon" name="close" (click)="Close()"></ion-icon>
+
+          <div class="billInformation_div">
+            <p class="month_text3">{{'Rent Total' | translate}}</p>
+            <p class="month_text4">{{currency | translate}}{{selectedPaymentIdData?.property?.price}}</p>
+          </div>
+
+          <div *ngIf="selectedPaymentIdData?.lateFee > 0" class="billInformation_div1">
+            <p class="month_text3">{{'Late Fee' | translate}}</p>
+            <p class="month_text4">{{currency | translate}}{{selectedPaymentIdData?.lateFee|| 0}}</p>
+          </div>
+
+          <div class="billInformation_div1" *ngFor="let items of selectedPaymentIdData?.property?.utilities">
+            <p class="month_text3">{{items?.name | translate}}</p>
+            <p class="month_text4">{{currency | translate}}{{items?.fee}}</p>
+          </div>
+
+          <div class="billInformation_div2">
+            <p class="month_text3">{{'Main Total' | translate}}</p>
+            <p class="month_text4">{{currency | translate}}{{selectedPaymentIdData?.mainTotal}}</p>
+          </div>
+
+          <div style="display: flex;gap:10px">
+            <ion-button class="pdfbutton" (click)="englishpdf(selectedPaymentIdData._id)">Download
+              PDF(English)</ion-button>
+            <ion-button class="pdfbutton" (click)="frenchpdf(selectedPaymentIdData._id)">Download
+              PDF(French)</ion-button>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-popover>
+</ion-content>

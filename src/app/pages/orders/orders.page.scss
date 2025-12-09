@@ -1,0 +1,333 @@
+.ioncontent1 {
+    &::part(scroll) {
+        overflow: hidden;
+    }
+}
+
+ion-header {
+    background: #4F58DC !important;
+}
+
+.headerBackground_div {
+    background: url('../../../assets/images/headerBackgroundImg.png') no-repeat;
+    width: 100%;
+    height: 135px;
+    background-size: 100% 100%;
+    padding: 20px 20px 20px 20px;
+}
+
+.userName_div {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.welcome_text {
+    font-weight: 600;
+    font-size: 22px;
+    color: white;
+    margin: 0px;
+}
+
+.place_text {
+    font-weight: 400;
+    font-size: 11px;
+    color: white;
+    margin: 10px 0px 0px 0px;
+}
+
+.ioncontent {
+    --padding-top: 0px !important;
+
+    &::part(background) {
+        background: transparent !important;
+    }
+}
+
+.mainBackground {
+    background: white;
+    // height: 100%;
+    width: 100%;
+    padding: 20px 20px 155px 20px;
+    overflow: auto;
+}
+
+.mainCard_div {
+    display: flex !important;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 0px 0px 0px 0px;
+    flex-direction: column;
+}
+
+.close_icon {
+    position: absolute;
+    top: -26px;
+    right: -5px;
+    font-size: 25px;
+    color: black;
+    z-index: 9999 !important;
+}
+
+.price_text {
+    font-size: 18px;
+    font-weight: 700;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.moveIn_div {
+    width: 100%;
+    margin: 20px 0px 0px 0px;
+}
+
+.moveIn_text {
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.date_input {
+    background: white;
+    width: 100%;
+    color: black;
+    border: 1px solid black;
+    border-radius: 8px;
+    outline: none;
+    height: 40px;
+    padding: 0px 10px;
+    margin: 5px 0px 0px 0px;
+}
+
+.person_div {
+    width: 100%;
+    margin: 20px 0px 0px 0px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.person_icon {
+    font-size: 20px;
+    color: black;
+}
+
+.guests_text {
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.utilities_text {
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    margin: 20px 0px 0px 0px;
+}
+
+.averageMonthlyRent_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0px 0px 0px;
+}
+
+.averageMonthlyRent_text {
+    font-size: 16px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.booking_text {
+    font-size: 16px;
+    font-weight: 600;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.continueBooking_div {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0px 0px 0px;
+}
+
+.continueBooking_btn {
+    --background: #5962ED;
+    width: 100%;
+    height: 40px;
+    --border-radius: 50px;
+    font-size: 16px;
+    font-weight: 400;
+    color: white;
+    margin: 0px;
+    text-transform: capitalize;
+}
+
+.noProducts_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 472px;
+}
+
+.noProducts_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    margin: 0px;
+}
+
+.maintenance_text {
+    font-size: 16px;
+    color: black;
+    font-weight: 400;
+    text-align: center;
+    margin: 0px 0px 10px 0px;
+}
+
+.repairItem_text {
+    font-size: 16px;
+    color: black;
+    font-weight: 600;
+    margin: 0px;
+}
+
+.ionSelectOption {
+    width: 100%;
+    font-size: 16px;
+    color: black;
+    font-weight: 400;
+    border: 1px solid black;
+    border-radius: 4px;
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0px 0px 0px;
+    padding: 0px 10px;
+}
+
+.describeIssue_text {
+    font-size: 16px;
+    color: black;
+    font-weight: 600;
+    margin: 10px 0px 0px 0px;
+}
+
+.message_text {
+    width: 100%;
+    outline: none;
+    font-size: 16px;
+    color: black;
+    font-weight: 400;
+    border: 1px solid black;
+    border-radius: 4px;
+    padding: 10px 10px 10px 10px !important;
+    margin: 10px 0px 0px 0px;
+    background: none;
+}
+
+.uploadImage_text1 {
+    font-size: 16px;
+    color: black;
+    font-weight: 600;
+    margin: 10px 0px 10px 0px;
+}
+
+.openImg_div {
+    border: 2px dashed black;
+    border-radius: 10px;
+    height: 120px;
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.closeCircle_icon {
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    color: black;
+    font-size: 30px;
+    z-index: 9999;
+}
+
+.profile_img1 {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    border-radius: 100%;
+}
+
+.editIcon_div1 {
+    height: 25px;
+    width: 25px;
+    border-radius: 5px;
+    background: #5962ED;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+}
+
+.editIcon {
+    height: 15px;
+    width: 15px;
+    color: white;
+}
+
+.uploadImage_text {
+    font-size: 13px;
+    font-weight: 400;
+    color: #555555;
+    text-align: center;
+    margin: 5px 0px 0px 0px;
+}
+
+.button_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 20px;
+}
+
+.cancel_btn {
+    --background: none;
+    width: 100px;
+    height: 40px;
+    border: 1px solid #5962ED;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 400;
+    color: #5962ED;
+    margin: 0px;
+    --box-shadow: none !important;
+    text-transform: capitalize;
+}
+
+.submitIssue_btn {
+    --background: #5962ED;
+    width: 140px;
+    height: 40px;
+    --border-radius: 5px;
+    font-size: 16px;
+    font-weight: 400;
+    color: white;
+    margin: 0px;
+    text-transform: capitalize;
+}

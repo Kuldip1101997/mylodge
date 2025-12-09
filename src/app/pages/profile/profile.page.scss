@@ -1,0 +1,192 @@
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+ion-toolbar {
+    --background: #5962ED;
+    height: 65px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+    color: white;
+    padding-top: 0px !important;
+}
+
+.mainHeader {
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.welcome_text {
+    font-weight: 500;
+    font-size: 22px;
+    color: white;
+    margin: 0px;
+}
+
+.mainBackground {
+    // --background: #F2F0F2;
+    --background: white;
+    height: 100%;
+    width: 100%;
+    --padding-top: 0px !important;
+}
+
+.username_input {
+    width: 100%;
+    padding: 0px 10px 0px 15px !important;
+    min-height: 38px;
+    border-radius: 10px;
+    background: #A5A1A163 !important;
+    // border: 1px solid #E0E2EB;
+    color: black;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0px 0px 0px 0px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.email_input {
+    width: 100%;
+    padding: 0px 10px 0px 15px !important;
+    min-height: 38px;
+    border-radius: 10px;
+    background: #A5A1A163 !important;
+    // border: 1px solid #E0E2EB;
+    color: black;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 20px 0px 0px 0px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.country_input {
+    // background: #F2F0F2;
+    width: 100%;
+    color: black;
+    font-size: 16px;
+    font-weight: 400;
+    // border: 1px solid black;
+    border-radius: 10px;
+    outline: none;
+    min-height: 38px !important;
+    // padding: 0px 10px 0px 80px !important;
+    // margin: 0px !important;
+    border: none !important;
+    margin-top: 20px;
+    // overflow: hidden;
+}
+
+.save_btn {
+    --background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    width: 100%;
+    height: 40px;
+    --border-radius: 20px;
+    color: #F4F5F7;
+    font-weight: 600;
+    font-size: 16px;
+    text-align: center;
+    margin: 20px 0px 0px 0px;
+    text-transform: none;
+    --box-shadow: none;
+}
+
+.file_input {
+    width: 100%;
+    padding: 0px 10px 0px 15px !important;
+    height: 40px;
+    border-radius: 8px;
+    background: #F2F0F2 !important;
+    border: 1px solid #E0E2EB;
+    color: #393C47;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    margin: 20px 0px 0px 0px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.ownername_div {
+    width: 100%;
+    margin: 20px 0px 0px 0px;
+}
+
+.openImg_div {
+    border: 2px dashed black;
+    border-radius: 10px;
+    height: 120px;
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.editIcon_div1 {
+    height: 25px;
+    width: 25px;
+    border-radius: 5px;
+    background: #5962ED;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+}
+
+.editIcon {
+    height: 15px;
+    width: 15px;
+    color: white;
+}
+
+.uploadImage_text {
+    font-size: 13px;
+    font-weight: 400;
+    color: #555555;
+    text-align: center;
+    margin: 5px 0px 0px 0px;
+}
+
+.fileName_text {
+    font-size: 13px;
+    font-weight: 400;
+    color: black;
+    text-align: center;
+    margin: 0px 0px 0px 0px;
+}
+
+.editIcon1 {
+    height: 80px;
+    width: 80px;
+    color: black;
+}
+
+.openImg_div1 {
+    // border: 2px dashed black;
+    // border-radius: 10px;
+    height: 120px;
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}

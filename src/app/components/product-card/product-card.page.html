@@ -1,0 +1,85 @@
+<div class="card" [ngStyle]="{'width': width+'px'}">
+
+  <img class="backgroundColor_image" src="../../../assets/images/image-3.png" />
+
+  <ion-grid class="pad_0 w_100">
+    <ion-row>
+      <ion-col size="5" class="pad_0" (click)="productDetailsPage()">
+        <div class="w_100">
+          <img class="background_img" [src]="item?.image[0]"
+            onerror="this.src='../../../../assets/images/backgroundImg-1.png'" />
+        </div>
+      </ion-col>
+      <ion-col size="7" class="pad_0">
+        <div style="padding:10px 10px;">
+          <p class="name_text" (click)="productDetailsPage()">{{item?.ownername}}</p>
+          <p class="villa_text" (click)="productDetailsPage()">{{item?.propertytype}}</p>
+          <p class="price_text" (click)="productDetailsPage()">{{currency | translate}}{{item?.price}}/{{'Month' |
+            translate}}</p>
+        </div>
+        <div class="mainAmenitiesAndUtilities_bg">
+          <div class="mainAmenities_div" (click)="amenitiesPopoverOpen($event)">
+            <p class="amenities_text">{{'Amenities' | translate}}</p>
+            <ion-icon class="down_icon" name="chevron-down-outline"></ion-icon>
+          </div>
+          <div class="mainAmenities_div" (click)="utilitiesPopoverOpen($event)">
+            <p class="amenities_text">{{'Utilities' | translate}}</p>
+            <ion-icon class="down_icon" name="chevron-down-outline"></ion-icon>
+          </div>
+
+          <ion-popover #popover [isOpen]="isOpen" (didDismiss)="isOpen = false" mode="ios" alignment="bottom">
+            <ng-template>
+              <ion-content class="ioncontent ionPopoverContent">
+                <div class="amenities_div1">
+                  <ion-icon class="close_icon" name="close" (click)="isOpen = false"></ion-icon>
+                  <div class="amenities_div" *ngFor="let items of item?.amenities">
+                    <img style="width: 20px; height: 20px;" [src]="'../../../assets/icons'+items.icon" />
+                    <p class="villa_text1">{{items?.name | translate}}</p>
+                  </div>
+                </div>
+              </ion-content>
+            </ng-template>
+          </ion-popover>
+
+          <ion-popover #popovers [isOpen]="isUtilitiesOpen" (didDismiss)="isUtilitiesOpen = false" mode="ios"
+            alignment="bottom">
+            <ng-template>
+              <ion-content class="ioncontent ionPopoverContent">
+                <div class="amenities_div1">
+                  <ion-icon class="close_icon" name="close" (click)="isUtilitiesOpen = false"></ion-icon>
+                  <div class="amenities_div" *ngFor="let items of item?.utilities">
+                    <ul class="mar_0" style="padding-left:16px;">
+                      <li class="villa_text1">{{items?.name | translate}}</li>
+                    </ul>
+                  </div>
+                </div>
+              </ion-content>
+            </ng-template>
+          </ion-popover>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- <div class="border_div">
+    <ion-accordion-group class="w_100">
+      <ion-accordion value="first" style="background: white !important;">
+        <ion-item slot="header" color="light">
+          <ion-label>{{'Amenities' | translate}}</ion-label>
+        </ion-item>
+        <div style="padding:5px 10px 10px 10px;" slot="content">
+          <ion-grid class="pad_0">
+            <ion-row>
+              <ion-col size="6" class="pad_0" *ngFor="let items of item?.amenities">
+                <div class="amenities_div">
+                  <img style="width: 20px; height: 20px;" [src]="'../../../assets/icons'+items.icon" />
+                  <p class="villa_text">{{items?.name | translate}}</p>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </div> -->
+</div>

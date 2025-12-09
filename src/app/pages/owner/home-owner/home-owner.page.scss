@@ -1,0 +1,385 @@
+.header-md {
+    -webkit-box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12);
+    box-shadow: none !important;
+}
+
+ion-header {
+    background: #4F58DC !important;
+}
+
+.headerBackground_div {
+    background: url('../../../../assets/images/headerBackgroundImg.png') no-repeat;
+    width: 100%;
+    height: 135px;
+    background-size: 100% 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding-left: 20px;
+}
+
+.userName_div {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.welcome_text {
+    font-weight: 600;
+    font-size: 22px;
+    color: white;
+    margin: 0px;
+}
+
+.place_text {
+    font-weight: 400;
+    font-size: 11px;
+    color: white;
+    margin: 10px 0px 0px 0px;
+}
+
+.mainBackground {
+    --background: white;
+    --padding-top: 0px !important;
+    height: 100%;
+    width: 100%;
+}
+
+.propertyType_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.propertyType_text {
+    font-weight: 500;
+    font-size: 20px;
+    color: black;
+    margin: 0px;
+}
+
+.filter_icon {
+    color: black;
+    font-size: 25px;
+    text-align: end;
+}
+
+.mainCard_div {
+    display: flex !important;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px 0px 0px 0px;
+    flex-direction: column;
+}
+
+.noProducts_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 445px;
+}
+
+.noProducts_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    margin: 0px;
+}
+
+// .card {
+//     background: white;
+//     --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+//     --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+//     box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+//     border: 1px solid gray;
+//     border-radius: 10px;
+//     overflow: hidden;
+// }
+
+// .background_img {
+//     height: 149px;
+//     object-fit: cover;
+//     width: 100%;
+//     border-radius: 10px 0px 0px 0px;
+// }
+
+// .name_text {
+//     font-size: 16px;
+//     font-weight: 500;
+//     color: black;
+//     margin: 0px 0px 10px 0px;
+// }
+
+// .villa_text {
+//     font-size: 14px;
+//     font-weight: 400;
+//     color: gray;
+//     margin: 0px;
+// }
+
+// .price_text {
+//     font-size: 16px;
+//     font-weight: 500;
+//     color: black;
+//     margin: 10px 0px 0px 0px;
+// }
+
+// .mainIcon_div {
+//     display: flex;
+//     flex-direction: row;
+//     justify-content: flex-start;
+//     align-items: center;
+//     margin: 10px 0px 0px 0px;
+//     gap: 10px;
+// }
+
+// .edit_div {
+//     background: #5962ED;
+//     width: 30px;
+//     height: 30px;
+//     border-radius: 100%;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+// }
+
+// .edit_icon {
+//     color: white;
+//     font-size: 15px;
+// }
+
+// .border_div {
+//     border-top: 2px solid black;
+// }
+
+// .amenities_div {
+//     display: flex;
+//     justify-content: flex-start;
+//     align-items: center;
+//     gap: 5px;
+//     margin-top: 5px;
+// }
+
+.bookingConfirmed_text1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    margin: 0px;
+    text-align: center;
+}
+
+.successfully_text {
+    font-size: 15px;
+    font-weight: 400;
+    color: black;
+    margin: 0px 0px 0px 0px;
+    text-align: center;
+}
+
+.yes_btn1 {
+    --background: #FE0000;
+    --border-radius: 20px;
+    color: white;
+    font-size: 15px;
+    font-weight: 400;
+    --box-shadow: none;
+    text-transform: none;
+    height: 30px;
+    width: 110px;
+    margin: 0px 0px 0px 0px;
+    // --padding-bottom: 10px;
+}
+
+.login_btn {
+    --background: #5A63EE !important;
+    --border-radius: 20px;
+    color: white;
+    font-size: 15px;
+    font-weight: 400;
+    --box-shadow: none;
+    text-transform: none;
+    height: 30px;
+    width: 110px;
+    margin: 0px 0px 0px 0px;
+    // --padding-bottom: 10px;
+}
+
+// --------------------------//
+
+.add_btn {
+    --background: #5A63EE;
+    width: 80px;
+    height: 25px;
+    --border-radius: 20px;
+    font-size: 12px;
+    font-weight: 400;
+    color: white;
+    text-transform: capitalize;
+    --box-shadow: none;
+    margin: 0px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #000000B0;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.backgroundColor_image {
+    width: 55px;
+    height: 53px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+
+.background_img {
+    // height: 127px;
+    height: 162px;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 10px 0px 0px 0px;
+}
+
+.name_text {
+    font-size: 15px;
+    font-weight: 500;
+    color: black;
+    margin: 0px 0px 10px 0px;
+}
+
+.villa_text {
+    font-size: 12px;
+    font-weight: 400;
+    color: #000000CC;
+    margin: 0px;
+}
+
+.price_text {
+    font-size: 15px;
+    font-weight: 600;
+    color: black;
+    margin: 10px 0px 0px 0px;
+}
+
+.mainIcon_div {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 10px 0px 0px 0px;
+    gap: 10px;
+}
+
+.edit_div {
+    background: #5962ED;
+    width: 25px;
+    height: 25px;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.edit_icon {
+    color: white;
+    font-size: 12px;
+}
+
+.mainAmenitiesAndUtilities_bg {
+    background: #5962ED;
+    width: 100%;
+    height: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 0px 10px;
+}
+
+.mainAmenities_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+}
+
+.amenities_text {
+    font-weight: 400;
+    font-size: 13px;
+    color: white;
+    margin: 0px;
+}
+
+.down_icon {
+    font-size: 13px;
+    color: white;
+}
+
+ion-popover {
+    --width: 140px;
+    --background: white;
+}
+
+.amenities_div1 {
+    padding: 10px;
+    border: 1px solid #0000004D;
+    border-radius: 10px;
+    background: white;
+}
+
+.close_icon {
+    width: 15px;
+    height: 15px;
+    color: black;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.amenities_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.villa_text1 {
+    font-size: 10px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+}
+
+.backgroundColor_image1 {
+    width: 84px;
+    height: 86px;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    opacity: 1;
+}
+
+.backgroundColor_image2 {
+    width: 84px;
+    height: 86px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    opacity: 1;
+}
+
+.ionPopoverContent {
+    &::part(scroll) {
+        --padding-top: 0px !important;
+    }
+}

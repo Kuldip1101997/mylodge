@@ -1,0 +1,208 @@
+.card {
+    background: white;
+    // --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    // --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+    // box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+    border: 1px solid #00000061;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.card1 {
+    // --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    // --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+    // box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+    border: 1px solid #00000061;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.activeCard {
+    background: #B1A8FF;
+}
+
+.activeCard1 {
+    background: white;
+}
+
+.background_img {
+    height: 157px;
+    object-fit: cover;
+    border-radius: 10px 0px 0px 0px;
+}
+
+.background_img1 {
+    height: 157px;
+    object-fit: cover;
+    border-radius: 10px 0px 0px 0px;
+}
+
+.name_text {
+    font-size: 15px;
+    font-weight: 500;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.villa_text {
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0px 0px 0px;
+}
+
+.villa_text1 {
+    font-size: 14px;
+    font-weight: 400;
+    color: gray;
+    margin: 0px;
+}
+
+.price_text {
+    background: #5962ED;
+    width: 120px;
+    height: 25px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 400;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0px 0px 0px;
+}
+
+.ownername_div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.villa_div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0px 20px 0px;
+}
+
+.border_div {
+    border-top: 2px solid black;
+}
+
+.amenities_div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.chatbox_div {
+    width: 30px;
+    height: 30px;
+    background: #5962ED;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chatbox_icon {
+    color: white;
+    font-size: 20px;
+}
+
+.mainChatbox_div {
+    width: 100% !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.ellipsisVertical_div {
+    width: 30px;
+    height: 30px;
+    background: #5962ED;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ellipsisVertical_icon {
+    font-size: 20px;
+    color: white;
+}
+
+.pdfView_text {
+    font-size: 12px;
+    font-weight: 500;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.pdfView_text1 {
+    font-size: 12px;
+    font-weight: 500;
+    color: black;
+    margin: 10px 0px 0px 0px;
+}
+
+ion-popover {
+    --background: white;
+}
+
+ion-content {
+    --background: white !important;
+
+    &::part(scroll) {
+        padding-top: 0px !important;
+    }
+}
+
+// -------------------//
+.moveIn_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0px 0px 0px;
+}
+
+.moveIn_text {
+    font-size: 14px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+}
+
+.backgroundColor_image {
+    width: 66px;
+    height: 66px;
+    position: absolute;
+    opacity: 1;
+    bottom: 0px;
+    right: 0px;
+}
+
+ion-popover {
+    --width: 113px;
+    --background: white;
+}
+
+.amenities_div1 {
+    padding: 10px;
+    border: 1px solid #0000004D;
+    border-radius: 10px;
+    background: white;
+}

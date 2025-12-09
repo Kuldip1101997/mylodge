@@ -1,0 +1,154 @@
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+ion-toolbar {
+    --background: #5962ED;
+    height: 65px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+    color: white;
+    padding-top: 0px !important;
+}
+
+.mainHeader {
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.welcome_text {
+    font-weight: 500;
+    font-size: 22px;
+    color: white;
+    margin: 0px;
+}
+
+.mainBackground {
+    // --background: #F2F0F2;
+    --background: white;
+    height: 100%;
+    width: 100%;
+    --padding-top: 0px !important;
+}
+
+.mineBackground1 {
+    background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    // width: 100% !important;
+    background-size: cover;
+    // background-position: center;
+
+    // height: 100px;
+    // position: relative;
+}
+
+.email {
+    border: 1px solid white;
+    border-radius: 12px;
+    color: black;
+    font-size: 16px;
+    font-weight: 400;
+    --border-color: #017A8E;
+    padding: 0px 10px !important;
+    width: 80%;
+    background: white;
+}
+
+.send_div {
+    height: 45px;
+    width: 45px;
+    --border-radius: 100%;
+    --background: white;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    z-index: 9999;
+    margin: 0px;
+}
+
+.send_icon {
+    color: black;
+}
+
+.message_div1 {
+    padding-top: 10px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.areYouThere_div {
+    background: lightgray !important;
+    max-width: 70%;
+    width: max-content;
+    padding: 10px;
+    border-radius: 10px 10px 10px 0px;
+    display: flex;
+    flex-direction: column;
+}
+
+.areYouThere_text {
+    color: white;
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0px;
+}
+
+.yes_btn {
+    width: 45px;
+    min-height: 25px;
+    --background: green;
+    font-size: 10px;
+    font-weight: 400;
+    color: white;
+    margin: 0px 5px 0px 0px;
+}
+
+.no_btn {
+    width: 45px;
+    min-height: 25px;
+    --background: red;
+    font-size: 10px;
+    font-weight: 400;
+    color: white;
+    margin: 0px 0px 0px 5px;
+}
+
+.messageTime {
+    color: white;
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0px;
+    // padding-top: 10px;
+}
+
+.message_div {
+    padding-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    flex-direction: column;
+}
+
+.areYouThere_div1 {
+    background: linear-gradient(73.64deg, #5A64ED -7.12%, #5962ED 109.56%) !important;
+    max-width: 70%;
+    width: max-content;
+    padding: 10px;
+    border-radius: 10px 10px 0px 10px;
+}
+
+.user_img {
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+}

@@ -1,0 +1,119 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text">{{'Orders Details' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div class="carouselImg_div" *ngIf="mainProductIdData&&mainProductIdData?.property?.image?.length>0">
+    <swiper-container [modules]="swiperModules" [options]="options" pagination="true" autoplay="true"
+      centered-slides="true" autoplay-delay="2500" autoplay-disable-on-interaction="false" spacebetween="10">
+      <swiper-slide *ngFor="let item of mainProductIdData?.property?.image">
+        <div class="center">
+          <img class="swiperSlide_img" [src]="item" />
+        </div>
+      </swiper-slide>
+    </swiper-container>
+  </div>
+
+  <div class="continueBooking_div" *ngIf="paymentIdData.length !== 0">
+    <ion-button class="continueBooking_btn" (click)="myBill(mainProductIdData?._id)">{{'My Bill' |
+      translate}}</ion-button>
+  </div>
+
+  <div style="padding: 20px;">
+    <p class="ownername_text">{{mainProductIdData?.property?.ownername}}</p>
+    <p class="propertytype_text">{{mainProductIdData?.property?.propertytype}}</p>
+    <p class="description_text">{{'Description' | translate}}</p>
+    <p class="description_text1">{{mainProductIdData?.property?.description}}</p>
+
+    <p class="amenities_text">{{'Amenities' | translate}}</p>
+
+    <ion-grid class="pad_0">
+      <ion-row>
+        <ion-col size="3" class="amenities_div" *ngFor="let item of mainProductIdData?.property?.amenities">
+          <img class="icon_img" [src]="'../../../assets/icons'+item.icon" />
+          <p class="icon_name">{{item?.name | translate}}</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <p class="utilities_text2">{{'Utilities' | translate}}</p>
+
+    <ion-grid class="pad_0">
+      <ion-row>
+        <ion-col size="12" class="utilities_div1" *ngFor="let item of mainProductIdData?.property?.utilities">
+          <p class="utilitiesName_text1">{{item?.name | translate}}</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <p class="neighbourhood_text">{{'Neighbourhood' | translate}}</p>
+    <p class="neighbourdescription_text">{{mainProductIdData?.property?.neighbourdescription}}</p>
+
+    <form class="card">
+      <img class="backgroundColor_image" src="../../../assets/images/image-6.png" />
+
+      <img class="backgroundColor_image1" src="../../../assets/images/image-7.png" />
+
+      <p class="price_text">{{currency | translate}} {{mainProductIdData?.property?.price}}/ {{'Month' | translate}}</p>
+
+      <div class="moveIn_div">
+        <p class="moveIn_text">{{'Move in' | translate}}</p>
+        <p class="rentduedate_text">{{moment(mainProductIdData?.checkindate).format("DD MMM YYYY")}}</p>
+      </div>
+
+      <div class="moveIn_div">
+        <p class="moveIn_text">{{'Move out' | translate}}</p>
+        <p class="rentduedate_text">{{moment(mainProductIdData?.checkoutdate).format("DD MMM YYYY")}}</p>
+      </div>
+
+      <div class="person_div">
+        <p class="guests_text">{{'Guests' | translate}}</p>
+        <p class="guests_text1">{{mainProductIdData.guest}}</p>
+      </div>
+
+      <p class="utilities_text">{{'All utilities are included' | translate}}</p>
+
+      <div class="utilities_div" *ngFor="let item of mainProductIdData?.property?.utilities">
+        <ul class="mar_0">
+          <li class="utilitiesName_text">{{item?.name | translate}}</li>
+        </ul>
+      </div>
+
+      <div class="moveIn_div">
+        <p class="moveIn_text">{{'Rent due date' | translate}}</p>
+        <p class="rentduedate_text">{{mainProductIdData.rentduedate}} {{'Every Month' | translate}}</p>
+      </div>
+
+      <div class="moveIn_div">
+        <p class="moveIn_text">{{'Late Fee' | translate}}</p>
+        <p class="rentduedate_text">{{currency | translate}}{{mainProductIdData.lateFee}}</p>
+      </div>
+
+      <div class="averageMonthlyRent_div">
+        <p class="averageMonthlyRent_text">{{'Average monthly rent' | translate}}</p>
+        <p class="averageMonthlyRent_text1">{{currency | translate}}{{mainProductIdData?.property?.price}}</p>
+      </div>
+
+      <div class="averageMonthlyRent_div" *ngFor="let item of mainProductIdData?.property?.utilities">
+        <p class="booking_text">{{item?.name}}</p>
+        <p class="booking_text1">{{currency | translate}}{{item?.fee || 0}}</p>
+      </div>
+
+      <div class="averageMonthlyRent_div">
+        <p class="booking_text">{{'Total costs' | translate}}</p>
+        <p class="booking_text1">{{currency | translate}}{{chackutilityTotal(mainProductIdData)}}</p>
+      </div>
+
+      <p class="apartment_text">
+        {{'When you book this apartment, your reservation will be confirmed instantly' | translate}}</p>
+    </form>
+
+  </div>
+</ion-content>

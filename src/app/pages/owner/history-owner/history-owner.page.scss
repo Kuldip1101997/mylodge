@@ -1,0 +1,192 @@
+.header-md {
+    -webkit-box-shadow: none !important;
+    box-shadow: none !important;
+}
+
+ion-toolbar {
+    --background: #5962ED;
+    height: 65px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0px 3px 8px 0px #0000001F !important;
+    color: white;
+    padding-top: 0px !important;
+}
+
+.mainHeader {
+    width: 100%;
+    padding: 20px;
+}
+
+.back_icon {
+    height: 25px;
+    width: 25px;
+    color: white;
+}
+
+.welcome_text {
+    font-weight: 600;
+    font-size: 20px;
+    color: white;
+    margin: 0px;
+}
+
+.mainBackground {
+    --background: white;
+    height: 100%;
+    width: 100%;
+    --padding-top: 0px !important;
+}
+
+.mainCard_div {
+    display: flex !important;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 0px 0px 0px 0px;
+    flex-direction: column;
+}
+
+// .card {
+//     background: white;
+//     --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+//     --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+//     box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+//     border: 1px solid gray;
+//     border-radius: 10px;
+//     overflow: hidden;
+// }
+
+// .background_img {
+//     height: 120px;
+//     object-fit: cover;
+//     border-radius: 10px 0px 0px 0px;
+// }
+
+// .name_text {
+//     font-size: 16px;
+//     font-weight: 600;
+//     color: black;
+//     margin: 0px 0px 0px 0px;
+// }
+
+// .villa_text {
+//     font-size: 14px;
+//     font-weight: 400;
+//     color: black;
+//     margin: 10px 0px 0px 0px;
+// }
+
+// .border_div {
+//     border-top: 2px solid black;
+// }
+
+// .amenities_div {
+//     display: flex;
+//     justify-content: flex-start;
+//     align-items: center;
+//     gap: 5px;
+//     margin-top: 5px;
+// }
+
+// .villa_text1 {
+//     font-size: 14px;
+//     font-weight: 400;
+//     color: gray;
+//     margin: 0px;
+// }
+
+.noProducts_div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    padding: 0px 20px;
+}
+
+.noProducts_text {
+    font-size: 24px;
+    font-weight: 700;
+    color: black;
+    text-align: center;
+    margin: 0px;
+}
+
+// ----------------------------//
+
+.card {
+    background: white;
+    width: 100%;
+    border: 1px solid #00000061;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.backgroundColor_image {
+    width: 66px;
+    height: 66px;
+    position: absolute;
+    opacity: 1;
+    bottom: 0px;
+    right: 0px;
+}
+
+.background_img {
+    height: 136px;
+    object-fit: cover;
+    border-radius: 10px 0px 0px 0px;
+}
+
+.mainChatbox_div {
+    width: 100% !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.name_text {
+    font-size: 15px;
+    font-weight: 500;
+    color: black;
+    margin: 0px 0px 0px 0px;
+}
+
+.moveIn_div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0px 0px 0px;
+}
+
+.moveIn_text {
+    // font-size: 14px;
+    font-size: 12px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+    width: 100%;
+}
+
+.guest_text {
+    // font-size: 14px;
+    font-size: 12px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+    width: 100%;
+}
+
+.guest_text1 {
+    // font-size: 14px;
+    font-size: 12px;
+    font-weight: 400;
+    color: black;
+    margin: 0px;
+    width: 100%;
+}

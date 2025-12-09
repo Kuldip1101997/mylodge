@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <div class="mainHeader">
+      <div class="left" style="gap: 10px;">
+        <ion-icon class="back_icon" (click)="goBack()" name="chevron-back-outline"></ion-icon>
+        <p class="welcome_text">{{'My Request' | translate}}</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="mainBackground">
+  <div style="padding: 20px;" *ngIf="walletRequestData.length >0">
+    <div class="mainCard">
+      <div class="card" *ngFor="let item of walletRequestData">
+        <div class="wallet_div">
+          <p class="createdDate_text">{{moment(item?.createdAt).format("DD-MM-YYYY")}}</p>
+          <p class="createdDate_text">{{currency | translate}}{{item?.amount}}</p>
+        </div>
+        <p *ngIf="item?.status==='Pending'" class="status_pending">{{item?.status}}</p>
+        <p *ngIf="item?.status==='Completed'" class="status_completed">{{item?.status}}</p>
+        <p class="note_text">{{item?.note}}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="noProducts_div" *ngIf="walletRequestData.length === 0">
+    <p class="noProducts_text">{{'No Request' | translate}}</p>
+  </div>
+</ion-content>
